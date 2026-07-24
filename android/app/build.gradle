@@ -20,6 +20,19 @@ android {
         release {
             def keystorePath = System.getenv('SPOTANDROID_KEYSTORE_PATH')
             if (keystorePath) {
+                def requiredSigningVariables = [
+                    'SPOTANDROID_KEYSTORE_PASSWORD',
+                    'SPOTANDROID_KEY_ALIAS',
+                    'SPOTANDROID_KEY_PASSWORD'
+                ]
+                def missingSigningVariables = requiredSigningVariables.findAll {
+                    !System.getenv(it)
+                }
+                if (!missingSigningVariables.isEmpty()) {
+                    throw new GradleException(
+                        "Missing release signing environment variables: ${missingSigningVariables.join(', ')}"
+                    )
+                }
                 storeFile file(keystorePath)
                 storePassword System.getenv('SPOTANDROID_KEYSTORE_PASSWORD')
                 keyAlias System.getenv('SPOTANDROID_KEY_ALIAS')
@@ -30,9 +43,12 @@ android {
     buildTypes {
         release {
             minifyEnabled false
-            if (System.getenv('SPOTANDROID_KEYSTORE_PATH')) {
-                signingConfig signingConfigs.release
+            if (!System.getenv('SPOTANDROID_KEYSTORE_PATH')) {
+                throw new GradleException(
+                    'Release builds require SPOTANDROID_KEYSTORE_PATH and the signing credentials.'
+                )
             }
+            signingConfig signingConfigs.release
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
     }
