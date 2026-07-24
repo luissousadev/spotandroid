@@ -1,0 +1,71 @@
+<ion-content [fullscreen]="true" class="login-page">
+  <main class="login-shell">
+    <header class="brand">
+      <img src="assets/logospot.png" alt="Spot" class="brand-logo">
+    </header>
+
+    <form class="login-form" (ngSubmit)="login()" #loginForm="ngForm">
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <ion-item lines="none" class="field">
+          <ion-input
+            id="email"
+            name="email"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            placeholder="voce@email.com"
+            [(ngModel)]="email"
+            required
+            email>
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Senha</label>
+        <ion-item lines="none" class="field">
+          <ion-input
+            id="password"
+            name="password"
+            [type]="showPassword ? 'text' : 'password'"
+            autocomplete="current-password"
+            placeholder="Digite sua senha"
+            [(ngModel)]="password"
+            minlength="6"
+            required>
+          </ion-input>
+          <ion-button
+            fill="clear"
+            type="button"
+            slot="end"
+            class="password-toggle"
+            (click)="showPassword = !showPassword"
+            [attr.aria-label]="showPassword ? 'Ocultar senha' : 'Mostrar senha'">
+            <ion-icon [name]="showPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </div>
+
+      <div class="form-group language-group">
+        <label for="language">Idioma do aplicativo</label>
+        <div class="language-field">
+          <span class="language-flag" aria-hidden="true">🇧🇷</span>
+          <select id="language" name="language" [(ngModel)]="language">
+            <option value="pt-BR">Português</option>
+          </select>
+          <ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon>
+        </div>
+      </div>
+
+      <ion-button type="submit" expand="block" class="submit">
+        Entrar
+      </ion-button>
+
+      <div class="secondary-actions">
+        <button type="button">Esqueci minha senha</button>
+        <button type="button">Criar conta</button>
+      </div>
+    </form>
+  </main>
+</ion-content>

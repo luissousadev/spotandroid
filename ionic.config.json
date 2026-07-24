@@ -1,0 +1,5 @@
+{
+  "name": "spotandroid",
+  "integrations": { "capacitor": {} },
+  "type": "angular"
+}
