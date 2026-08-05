@@ -1,0 +1,63 @@
+<ion-content [fullscreen]="true" class="scan-page">
+  <main class="scan-shell">
+    <button type="button" class="back-button" (click)="goBack()">
+      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      Voltar
+    </button>
+
+    <p class="step-label">Retirada</p>
+    <h1 class="heading">Escanear QR Code</h1>
+    <p class="description">Aponte a câmera para o QR Code da porta do armário para retirar sua cadeira.</p>
+
+    <div class="viewfinder">
+      <video #video class="viewfinder-video" [class.is-visible]="cameraReady" playsinline muted autoplay></video>
+
+      <span class="corner corner--tl" aria-hidden="true"></span>
+      <span class="corner corner--tr" aria-hidden="true"></span>
+      <span class="corner corner--bl" aria-hidden="true"></span>
+      <span class="corner corner--br" aria-hidden="true"></span>
+
+      <p class="viewfinder-message" *ngIf="cameraError">
+        Não foi possível acessar a câmera. Verifique as permissões ou digite o código da porta.
+      </p>
+    </div>
+
+    <p class="viewfinder-caption">Posicione o QR Code dentro da área destacada</p>
+
+    <section class="tip-box">
+      <ion-icon name="bulb-outline" class="tip-icon" aria-hidden="true"></ion-icon>
+      <div class="tip-content">
+        <p class="tip-title">Não consegue escanear?</p>
+        <ul class="tip-list">
+          <li>Limpe a lente da câmera</li>
+          <li>Aproxime-se do QR Code</li>
+          <li>Verifique a iluminação</li>
+        </ul>
+      </div>
+    </section>
+
+    <form class="code-form" (ngSubmit)="confirmarCodigo()" #codeForm="ngForm">
+      <div class="form-group">
+        <label for="codigo">Código da porta</label>
+        <ion-item lines="none" class="field">
+          <ion-icon name="keypad-outline" slot="start" aria-hidden="true"></ion-icon>
+          <ion-input
+            id="codigo"
+            name="codigo"
+            class="code-input"
+            placeholder="EX.: SPOT-A07"
+            [(ngModel)]="codigo"
+            (keyup.enter)="confirmarCodigo()"
+            autocapitalize="characters">
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <ion-button type="submit" expand="block" class="primary-action" [disabled]="submitting">
+        Confirmar código
+      </ion-button>
+    </form>
+  </main>
+</ion-content>

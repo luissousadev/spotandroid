@@ -1,0 +1,26 @@
+.app-tab-bar {
+  --background: #fafbfa;
+  --border: 0;
+  height: calc(58px + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  box-shadow: 0 -1px 6px rgba(33, 43, 22, 0.06);
+}
+
+.tab-button {
+  --color: var(--spot-text-secondary);
+  --color-selected: var(--spot-ink);
+}
+
+.tab-button ion-icon {
+  font-size: 22px;
+}
+
+.tab-button ion-label {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tab-button.tab-selected ion-label {
+  font-weight: 800;
+}

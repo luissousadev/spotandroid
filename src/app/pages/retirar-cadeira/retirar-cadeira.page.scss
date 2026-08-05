@@ -1,0 +1,252 @@
+.scan-page {
+  --background: var(--spot-bg);
+}
+
+.scan-shell {
+  width: min(100%, 390px);
+  min-height: 100%;
+  margin: 0 auto;
+  padding:
+    max(20px, env(safe-area-inset-top))
+    20px
+    max(20px, env(safe-area-inset-bottom));
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  margin: 8px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--spot-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.back-button ion-icon {
+  font-size: 20px;
+}
+
+.step-label {
+  margin: 20px 0 4px;
+  color: var(--spot-text-secondary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0 0 12px;
+  color: var(--spot-ink);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.description {
+  margin: 18px 0 18px;
+  color: var(--spot-text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+
+}
+
+/* Viewfinder ------------------------------------------------------------ */
+
+.viewfinder {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--spot-viewfinder-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.viewfinder-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.viewfinder-video.is-visible {
+  opacity: 1;
+}
+
+.viewfinder-message {
+  position: relative;
+  z-index: 1;
+  max-width: 74%;
+  margin: 0;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--spot-accent-bright);
+  z-index: 1;
+}
+
+.corner--tl {
+  top: 16%;
+  left: 16%;
+  border-right: 0;
+  border-bottom: 0;
+  border-top-left-radius: 6px;
+}
+
+.corner--tr {
+  top: 16%;
+  right: 16%;
+  border-left: 0;
+  border-bottom: 0;
+  border-top-right-radius: 6px;
+}
+
+.corner--bl {
+  bottom: 16%;
+  left: 16%;
+  border-right: 0;
+  border-top: 0;
+  border-bottom-left-radius: 6px;
+}
+
+.corner--br {
+  bottom: 16%;
+  right: 16%;
+  border-left: 0;
+  border-top: 0;
+  border-bottom-right-radius: 6px;
+}
+
+.viewfinder-caption {
+  margin: 12px 0 20px;
+  color: var(--spot-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Dica de ajuda ----------------------------------------------------------- */
+
+.tip-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--spot-pill-bg);
+  margin-bottom: 22px;
+}
+
+.tip-icon {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--spot-ink);
+  font-size: 18px;
+}
+
+.tip-content {
+  flex: 1 1 auto;
+}
+
+.tip-title {
+  margin: 0 0 6px;
+  color: var(--spot-ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.tip-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--spot-ink);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* Código da porta --------------------------------------------------------- */
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  margin: 0 0 9px;
+  color: var(--spot-ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.field {
+  --background: var(--spot-field-bg);
+  --border-radius: 15px;
+  --min-height: 52px;
+  --padding-start: 16px;
+  --inner-padding-end: 7px;
+  border-radius: 15px;
+  box-shadow: 0 1px 3px rgba(33, 43, 22, 0.06);
+}
+
+.field ion-icon[slot='start'] {
+  margin-right: 10px;
+  color: var(--spot-muted);
+  font-size: 19px;
+}
+
+.field:focus-within {
+  box-shadow: 0 0 0 2px rgba(156, 205, 77, 0.25);
+}
+
+.code-input {
+  --color: var(--spot-ink);
+  --placeholder-color: var(--spot-muted);
+  --placeholder-opacity: 1;
+  font-family: 'Courier New', ui-monospace, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.error-message {
+  margin: -6px 0 16px;
+  color: #c0392b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.primary-action {
+  --background: var(--spot-accent);
+  --background-activated: var(--spot-accent-pressed);
+  --background-hover: var(--spot-accent);
+  --border-radius: 15px;
+  --box-shadow: none;
+  height: 52px;
+  margin: 4px 0 0;
+  color: var(--spot-accent-ink);
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: none;
+}

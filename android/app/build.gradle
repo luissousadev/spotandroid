@@ -43,14 +43,21 @@ android {
     buildTypes {
         release {
             minifyEnabled false
-            if (!System.getenv('SPOTANDROID_KEYSTORE_PATH')) {
-                throw new GradleException(
-                    'Release builds require SPOTANDROID_KEYSTORE_PATH and the signing credentials.'
-                )
-            }
             signingConfig signingConfigs.release
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
+    }
+}
+
+// Only enforce release signing credentials when a release task is actually
+// going to run (e.g. assembleRelease/bundleRelease). This keeps debug builds
+// and Gradle sync working without the SPOTANDROID_* environment variables.
+gradle.taskGraph.whenReady { graph ->
+    def buildingRelease = graph.allTasks.any { it.name.toLowerCase().contains('release') }
+    if (buildingRelease && !System.getenv('SPOTANDROID_KEYSTORE_PATH')) {
+        throw new GradleException(
+            'Release builds require SPOTANDROID_KEYSTORE_PATH and the signing credentials.'
+        )
     }
 }
 

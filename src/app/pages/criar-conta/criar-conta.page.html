@@ -1,0 +1,214 @@
+<ion-content [fullscreen]="true" class="signup-page">
+  <main class="signup-shell">
+    <button type="button" class="back-button" (click)="goBack()">
+      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      Voltar
+    </button>
+
+    <header class="brand">
+      <img src="assets/logospot-trim.png" alt="Spot" class="brand-logo" />
+    </header>
+
+    <h1 class="heading">Insira seus dados.</h1>
+
+    <form class="signup-form" (ngSubmit)="criarConta()" #signupForm="ngForm">
+      <div class="form-group">
+        <label for="nome">Nome</label>
+        <ion-item lines="none" class="field">
+          <ion-icon name="person-outline" slot="start" aria-hidden="true"></ion-icon>
+          <ion-input
+            id="nome"
+            name="nome"
+            type="text"
+            autocomplete="name"
+            placeholder="Seu nome completo"
+            [(ngModel)]="nome"
+            required>
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <ion-item lines="none" class="field">
+          <ion-icon name="mail-outline" slot="start" aria-hidden="true"></ion-icon>
+          <ion-input
+            id="email"
+            name="email"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            placeholder="voce@email.com"
+            [(ngModel)]="email"
+            required
+            email>
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <div class="form-group">
+        <label for="nacionalidade">Nacionalidade</label>
+        <div class="select-field">
+          <span class="select-flag" aria-hidden="true">{{ selectedNationalityFlag }}</span>
+          <select id="nacionalidade" name="nacionalidade" [(ngModel)]="nacionalidade">
+            <option *ngFor="let country of countries" [value]="country.name">{{ country.name }}</option>
+          </select>
+          <ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="cpf">CPF</label>
+        <ion-item lines="none" class="field">
+          <ion-icon name="card-outline" slot="start" aria-hidden="true"></ion-icon>
+          <ion-input
+            id="cpf"
+            name="cpf"
+            inputmode="numeric"
+            placeholder="000.000.000-00"
+            maxlength="14"
+            [value]="cpf"
+            (ionInput)="onCpfInput($event)"
+            required>
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <div class="form-group">
+        <label for="telefone">Telefone</label>
+        <div class="phone-row">
+          <div class="select-field dial-select">
+            <span class="select-flag" aria-hidden="true">{{ selectedDialFlag }}</span>
+            <select name="telefonePais" [(ngModel)]="telefonePais">
+              <option *ngFor="let country of countries" [value]="country.dial">{{ country.dial }}</option>
+            </select>
+            <ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon>
+          </div>
+          <ion-item lines="none" class="field phone-input">
+            <ion-input
+              id="telefone"
+              name="telefone"
+              inputmode="tel"
+              autocomplete="tel-national"
+              placeholder="(11) 91234-5678"
+              maxlength="15"
+              [value]="telefone"
+              (ionInput)="onPhoneInput($event)"
+              required>
+            </ion-input>
+          </ion-item>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="dataNascimento">Data de nascimento</label>
+        <ion-item lines="none" class="field">
+          <ion-input
+            id="dataNascimento"
+            name="dataNascimento"
+            inputmode="numeric"
+            placeholder="dd/mm/aaaa"
+            maxlength="10"
+            [value]="dataNascimento"
+            (ionInput)="onDateInput($event)"
+            required>
+          </ion-input>
+          <ion-button
+            fill="clear"
+            type="button"
+            slot="end"
+            id="dob-trigger"
+            class="trailing-icon-button"
+            aria-label="Selecionar data no calendário">
+            <ion-icon name="calendar-outline"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </div>
+
+      <ion-modal trigger="dob-trigger" class="date-modal" [initialBreakpoint]="0.55" [breakpoints]="[0, 0.55]">
+        <ng-template>
+          <ion-datetime
+            presentation="date"
+            [max]="maxDob"
+            [value]="datePickerValue"
+            (ionChange)="onDatePicked($event)">
+          </ion-datetime>
+        </ng-template>
+      </ion-modal>
+
+      <div class="form-group">
+        <label for="senha">Senha</label>
+        <ion-item lines="none" class="field">
+          <ion-input
+            id="senha"
+            name="senha"
+            [type]="showPassword ? 'text' : 'password'"
+            autocomplete="new-password"
+            placeholder="Crie sua senha"
+            [(ngModel)]="senha"
+            minlength="6"
+            required>
+          </ion-input>
+          <ion-button
+            fill="clear"
+            type="button"
+            slot="end"
+            class="trailing-icon-button"
+            (click)="showPassword = !showPassword"
+            [attr.aria-label]="showPassword ? 'Ocultar senha' : 'Mostrar senha'">
+            <ion-icon [name]="showPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmarSenha">Confirmar senha</label>
+        <ion-item lines="none" class="field" [class.field-error]="!passwordsMatch">
+          <ion-input
+            id="confirmarSenha"
+            name="confirmarSenha"
+            [type]="showConfirmPassword ? 'text' : 'password'"
+            autocomplete="new-password"
+            placeholder="Digite novamente sua senha"
+            [(ngModel)]="confirmarSenha"
+            required>
+          </ion-input>
+          <ion-button
+            fill="clear"
+            type="button"
+            slot="end"
+            class="trailing-icon-button"
+            (click)="showConfirmPassword = !showConfirmPassword"
+            [attr.aria-label]="showConfirmPassword ? 'Ocultar senha' : 'Mostrar senha'">
+            <ion-icon [name]="showConfirmPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </div>
+
+      <label class="checkbox-row">
+        <input type="checkbox" class="checkbox-input" name="aceitaTermos" [(ngModel)]="aceitaTermos" />
+        <span class="checkbox-box" aria-hidden="true">
+          <ion-icon name="checkmark-outline" *ngIf="aceitaTermos"></ion-icon>
+        </span>
+        <span class="checkbox-label">
+          Aceito os <a href="#" (click)="$event.preventDefault()">Termos e Condições</a> e a
+          <a href="#" (click)="$event.preventDefault()">Política de Privacidade</a>.
+        </span>
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" class="checkbox-input" name="aceitaComunicacoes" [(ngModel)]="aceitaComunicacoes" />
+        <span class="checkbox-box" aria-hidden="true">
+          <ion-icon name="checkmark-outline" *ngIf="aceitaComunicacoes"></ion-icon>
+        </span>
+        <span class="checkbox-label">Quero receber comunicações sobre novidades e promoções.</span>
+      </label>
+
+      <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <ion-button type="submit" expand="block" class="submit" [disabled]="submitting">
+        Criar conta
+      </ion-button>
+    </form>
+  </main>
+</ion-content>

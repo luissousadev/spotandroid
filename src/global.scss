@@ -35,3 +35,33 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import "@ionic/angular/css/palettes/dark.system.css";
+
+/**
+ * Design tokens da marca Spot
+ * Extraídos por amostragem de pixel dos mockups (login / criar conta).
+ * -----------------------------------------------------
+ */
+:root {
+  --spot-bg: #fbfaf3;
+  --spot-ink: #212b16;
+  --spot-muted: #a8ae91;
+  --spot-field-bg: #ffffff;
+  --spot-border: #e7e3d2;
+  --spot-accent: #9ccd4d;
+  --spot-accent-pressed: #89b83e;
+  --spot-accent-ink: #132007;
+  --spot-text-secondary: #5c6b5a;
+  --spot-pill-bg: #edf5dc;
+  --spot-dark-card: #29351b;
+  --spot-inset-bg: #f5f3ea;
+  --spot-gray: #9aa0a0;
+  --spot-gray-light: #e2e4e0;
+  --spot-accent-bright: #b4e660;
+  --spot-viewfinder-bg: #131810;
+
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body {
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}

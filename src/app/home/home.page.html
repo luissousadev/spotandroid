@@ -1,71 +1,107 @@
-<ion-content [fullscreen]="true" class="login-page">
-  <main class="login-shell">
-    <header class="brand">
-      <img src="assets/logospot.png" alt="Spot" class="brand-logo">
+<ion-content [fullscreen]="true" class="home-page">
+  <main class="home-shell">
+    <header class="greeting">
+      <div class="greeting-text">
+        <h1 class="greeting-title">Olá, {{ displayName }}!</h1>
+        <p class="greeting-subtitle">Que tal uma praia hoje? Sua cadeira já está te esperando.</p>
+      </div>
+      <img src="assets/logospot-trim.png" alt="Spot" class="greeting-logo" />
     </header>
 
-    <form class="login-form" (ngSubmit)="login()" #loginForm="ngForm">
-      <div class="form-group">
-        <label for="email">E-mail</label>
-        <ion-item lines="none" class="field">
-          <ion-input
-            id="email"
-            name="email"
-            type="email"
-            inputmode="email"
-            autocomplete="email"
-            placeholder="voce@email.com"
-            [(ngModel)]="email"
-            required
-            email>
-          </ion-input>
-        </ion-item>
-      </div>
+    <div class="section-row">
+      <h2 class="section-title">Estação disponível</h2>
+      <span class="status-pill" [class.status-pill--closed]="!station.open">
+        <span class="status-dot" aria-hidden="true"></span>
+        {{ station.open ? 'Aberta agora' : 'Fechada agora' }}
+      </span>
+    </div>
 
-      <div class="form-group">
-        <label for="password">Senha</label>
-        <ion-item lines="none" class="field">
-          <ion-input
-            id="password"
-            name="password"
-            [type]="showPassword ? 'text' : 'password'"
-            autocomplete="current-password"
-            placeholder="Digite sua senha"
-            [(ngModel)]="password"
-            minlength="6"
-            required>
-          </ion-input>
-          <ion-button
-            fill="clear"
-            type="button"
-            slot="end"
-            class="password-toggle"
-            (click)="showPassword = !showPassword"
-            [attr.aria-label]="showPassword ? 'Ocultar senha' : 'Mostrar senha'">
-            <ion-icon [name]="showPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
-          </ion-button>
-        </ion-item>
-      </div>
-
-      <div class="form-group language-group">
-        <label for="language">Idioma do aplicativo</label>
-        <div class="language-field">
-          <span class="language-flag" aria-hidden="true">🇧🇷</span>
-          <select id="language" name="language" [(ngModel)]="language">
-            <option value="pt-BR">Português</option>
-          </select>
-          <ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon>
+    <section class="station-card">
+      <div class="station-header">
+        <div class="station-avatar" aria-hidden="true">T</div>
+        <div class="station-info">
+          <p class="station-name">{{ station.name }}</p>
+          <p class="station-location">{{ station.neighborhood }} · {{ station.city }}</p>
         </div>
       </div>
 
-      <ion-button type="submit" expand="block" class="submit">
-        Entrar
-      </ion-button>
+      <a class="station-address" [href]="station.mapsUrl" target="_blank" rel="noopener noreferrer">
+        <ion-icon name="location-outline" class="station-address-icon" aria-hidden="true"></ion-icon>
+        <span class="station-address-text">
+          <span class="station-address-label">ENDEREÇO</span>
+          <span class="station-address-value">{{ station.address }}</span>
+        </span>
+        <ion-icon name="open-outline" class="station-address-link-icon" aria-hidden="true"></ion-icon>
+      </a>
 
-      <div class="secondary-actions">
-        <button type="button">Esqueci minha senha</button>
-        <button type="button">Criar conta</button>
+      <div class="station-chairs">
+        <span class="station-chairs-count">{{ availableChairs }}</span>
+        <span class="station-chairs-label">Cadeiras disponíveis</span>
       </div>
-    </form>
+    </section>
+
+    <ng-container *ngIf="!activeRental; else rentalActiveTpl">
+      <section class="how-it-works">
+        <p class="how-it-works-title">Como funciona</p>
+        <ol class="how-it-works-list">
+          <li class="how-it-works-item">
+            <span class="step-number">1</span>
+            <span>Vá até uma estação SPOT</span>
+          </li>
+          <li class="how-it-works-item">
+            <span class="step-number">2</span>
+            <span>Escaneie o QR Code</span>
+          </li>
+          <li class="how-it-works-item">
+            <span class="step-number">3</span>
+            <span>Retire sua cadeira de praia</span>
+          </li>
+          <li class="how-it-works-item">
+            <span class="step-number">4</span>
+            <span>Devolva ao final do seu dia</span>
+          </li>
+        </ol>
+      </section>
+
+      <div class="spacer" aria-hidden="true"></div>
+
+      <ion-button expand="block" class="primary-action" (click)="retirarCadeira()">
+        <ion-icon name="qr-code-outline" slot="start" aria-hidden="true"></ion-icon>
+        Retirar cadeira
+      </ion-button>
+    </ng-container>
+
+    <ng-template #rentalActiveTpl>
+      <section class="rental-card">
+        <div class="rental-header">
+          <span class="rental-status">
+            <span class="rental-status-dot" aria-hidden="true"></span>
+            Aluguel em andamento
+          </span>
+          <span class="rental-code">{{ activeRental?.stationCode }}</span>
+        </div>
+
+        <p class="rental-timer">{{ elapsedLabel }}</p>
+
+        <div class="rental-values">
+          <div class="rental-value">
+            <span class="rental-value-label">Valor até agora</span>
+            <span class="rental-value-amount" style="color: var(--spot-accent); font-size: 20px;" >{{ currentValueLabel }}</span>
+          </div>
+          <div class="rental-value rental-value--right">
+            <span class="rental-value-label" style="color: #fff;">Valor máximo</span>
+            <span class="rental-value-amount" *ngIf="!isMaxReached">{{ maxValueLabel }}</span>
+            <span class="rental-value-status" *ngIf="isMaxReached">atingido</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="spacer" aria-hidden="true"></div>
+
+      <ion-button expand="block" class="primary-action" (click)="devolverCadeira()">
+        <ion-icon name="qr-code-outline" slot="start" aria-hidden="true"></ion-icon>
+        Devolver cadeira
+      </ion-button>
+    </ng-template>
   </main>
 </ion-content>

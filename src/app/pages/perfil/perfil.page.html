@@ -1,0 +1,12 @@
+<ion-content [fullscreen]="true" class="placeholder-page">
+  <main class="placeholder-shell">
+    <ion-icon name="person-outline" class="placeholder-icon" aria-hidden="true"></ion-icon>
+    <h1 class="placeholder-title">Perfil</h1>
+    <p class="placeholder-text" *ngIf="user">Olá, {{ user.nome.split(' ')[0] }}. Mais opções chegam em breve por aqui.</p>
+    <p class="placeholder-text" *ngIf="!user">Em breve você poderá gerenciar sua conta por aqui.</p>
+
+    <ion-button *ngIf="user" expand="block" fill="outline" class="logout" (click)="logout()">
+      Sair
+    </ion-button>
+  </main>
+</ion-content>

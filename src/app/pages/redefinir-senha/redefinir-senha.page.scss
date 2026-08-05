@@ -1,0 +1,202 @@
+.reset-page {
+  --background: var(--spot-bg);
+}
+
+.reset-shell {
+  width: min(100%, 390px);
+  min-height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding:
+    max(20px, env(safe-area-inset-top))
+    24px
+    max(28px, env(safe-area-inset-bottom));
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  margin: 8px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--spot-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.back-button ion-icon {
+  font-size: 20px;
+}
+
+.brand {
+  display: flex;
+  justify-content: center;
+  margin: 30px 0 40px;
+}
+
+.brand-logo {
+  display: block;
+  width: min(220px, 58%);
+  height: auto;
+  object-fit: contain;
+}
+
+.step-label {
+  margin: 0 0 6px;
+  color: var(--spot-text-secondary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0 0 8px;
+  color: var(--spot-ink);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.description {
+  margin: 0 0 24px;
+  color: var(--spot-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* O form ocupa o espaço restante da tela e empurra o(s) botão(ões) para o fim,
+   igual ao comportamento das telas de Login/Criar Conta. */
+.reset-form {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.spacer {
+  flex: 1 1 auto;
+  min-height: 24px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin: 0 0 9px;
+  color: var(--spot-ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.field {
+  --background: var(--spot-field-bg);
+  --border-radius: 15px;
+  --min-height: 52px;
+  --padding-start: 16px;
+  --inner-padding-end: 7px;
+  border-radius: 15px;
+  box-shadow: 0 1px 3px rgba(33, 43, 22, 0.06);
+}
+
+.field ion-icon[slot='start'] {
+  margin-right: 10px;
+  color: var(--spot-muted);
+  font-size: 19px;
+}
+
+.field ion-input {
+  --color: var(--spot-ink);
+  --placeholder-color: var(--spot-muted);
+  --placeholder-opacity: 1;
+  font-size: 16px;
+}
+
+.field:focus-within {
+  box-shadow: 0 0 0 2px rgba(156, 205, 77, 0.25);
+}
+
+.code-input {
+  --placeholder-color: var(--spot-muted);
+  letter-spacing: 6px;
+  font-weight: 700;
+}
+
+.trailing-icon-button {
+  --color: var(--spot-muted);
+  --padding-start: 9px;
+  --padding-end: 9px;
+  width: 42px;
+  height: 42px;
+  margin: 0;
+}
+
+.trailing-icon-button ion-icon {
+  font-size: 21px;
+}
+
+.error-message {
+  margin: -6px 0 0;
+  color: #c0392b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.submit {
+  --background: var(--spot-accent);
+  --background-activated: var(--spot-accent-pressed);
+  --background-hover: var(--spot-accent);
+  --border-radius: 15px;
+  --box-shadow: none;
+  height: 51px;
+  margin: 0;
+  color: var(--spot-accent-ink);
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: none;
+}
+
+.secondary {
+  --background: var(--spot-field-bg);
+  --background-activated: var(--spot-field-bg);
+  --background-hover: var(--spot-field-bg);
+  --color: var(--spot-ink);
+  --border-color: var(--spot-border);
+  --border-width: 1px;
+  --border-radius: 15px;
+  --box-shadow: 0 1px 3px rgba(33, 43, 22, 0.06);
+  height: 51px;
+  margin: 14px 0 0;
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: none;
+}
+
+@media (max-height: 680px) {
+  .brand {
+    margin: 12px 0 16px;
+  }
+
+  .brand-logo {
+    width: min(180px, 52%);
+  }
+
+  .description {
+    margin-bottom: 16px;
+  }
+
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  .spacer {
+    min-height: 12px;
+  }
+}

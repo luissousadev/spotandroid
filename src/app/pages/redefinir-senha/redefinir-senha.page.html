@@ -1,0 +1,135 @@
+<ion-content [fullscreen]="true" class="reset-page">
+  <main class="reset-shell">
+    <button type="button" class="back-button" (click)="goBack()">
+      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      Voltar
+    </button>
+
+    <header class="brand">
+      <img src="assets/logospot-trim.png" alt="Spot" class="brand-logo" />
+    </header>
+
+    <p class="step-label">ETAPA {{ step }} DE 3</p>
+    <h1 class="heading">Redefinir senha</h1>
+    <p class="description">{{ stepDescription }}</p>
+
+    <!-- Etapa 1: informar e-mail -->
+    <form *ngIf="step === 1" class="reset-form" (ngSubmit)="solicitarCodigo()" #step1Form="ngForm">
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <ion-item lines="none" class="field">
+          <ion-icon name="mail-outline" slot="start" aria-hidden="true"></ion-icon>
+          <ion-input
+            id="email"
+            name="email"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            placeholder="voce@email.com"
+            [(ngModel)]="email"
+            required
+            email>
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <div class="spacer" aria-hidden="true"></div>
+
+      <ion-button type="submit" expand="block" class="submit" [disabled]="submitting">
+        Receber código
+      </ion-button>
+    </form>
+
+    <!-- Etapa 2: validar código -->
+    <form *ngIf="step === 2" class="reset-form" (ngSubmit)="validarCodigo()" #step2Form="ngForm">
+      <div class="form-group">
+        <label for="codigo">Código de confirmação</label>
+        <ion-item lines="none" class="field">
+          <ion-input
+            id="codigo"
+            name="codigo"
+            inputmode="numeric"
+            class="code-input"
+            placeholder="0 0 0 0 0 0"
+            maxlength="6"
+            [(ngModel)]="codigo"
+            required>
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <div class="spacer" aria-hidden="true"></div>
+
+      <ion-button type="submit" expand="block" class="submit" [disabled]="submitting">
+        Validar código
+      </ion-button>
+      <ion-button type="button" expand="block" fill="outline" class="secondary" (click)="alterarEmail()">
+        Alterar e-mail
+      </ion-button>
+    </form>
+
+    <!-- Etapa 3: nova senha -->
+    <form *ngIf="step === 3" class="reset-form" (ngSubmit)="salvarNovaSenha()" #step3Form="ngForm">
+      <div class="form-group">
+        <label for="novaSenha">Nova senha</label>
+        <ion-item lines="none" class="field">
+          <ion-input
+            id="novaSenha"
+            name="novaSenha"
+            [type]="showPassword ? 'text' : 'password'"
+            autocomplete="new-password"
+            placeholder="Digite a nova senha"
+            [(ngModel)]="novaSenha"
+            minlength="6"
+            required>
+          </ion-input>
+          <ion-button
+            fill="clear"
+            type="button"
+            slot="end"
+            class="trailing-icon-button"
+            (click)="showPassword = !showPassword"
+            [attr.aria-label]="showPassword ? 'Ocultar senha' : 'Mostrar senha'">
+            <ion-icon [name]="showPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmarSenha">Confirmar senha</label>
+        <ion-item lines="none" class="field">
+          <ion-input
+            id="confirmarSenha"
+            name="confirmarSenha"
+            [type]="showConfirmPassword ? 'text' : 'password'"
+            autocomplete="new-password"
+            placeholder="Repita a nova senha"
+            [(ngModel)]="confirmarSenha"
+            required>
+          </ion-input>
+          <ion-button
+            fill="clear"
+            type="button"
+            slot="end"
+            class="trailing-icon-button"
+            (click)="showConfirmPassword = !showConfirmPassword"
+            [attr.aria-label]="showConfirmPassword ? 'Ocultar senha' : 'Mostrar senha'">
+            <ion-icon [name]="showConfirmPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </div>
+
+      <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <div class="spacer" aria-hidden="true"></div>
+
+      <ion-button type="submit" expand="block" class="submit" [disabled]="submitting">
+        Salvar nova senha
+      </ion-button>
+    </form>
+  </main>
+</ion-content>
