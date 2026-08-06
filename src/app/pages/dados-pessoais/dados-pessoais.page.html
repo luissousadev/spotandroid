@@ -1,0 +1,115 @@
+<ion-content [fullscreen]="true" class="dados-pessoais-page">
+  <main class="dados-pessoais-shell">
+    <button type="button" class="back-button" (click)="goBack()">
+      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      Voltar
+    </button>
+
+    <p class="step-label">Perfil</p>
+    <h1 class="heading">Dados pessoais</h1>
+
+    <form class="dados-form" (ngSubmit)="salvarAlteracoes()" #dadosForm="ngForm">
+      <div class="form-group">
+        <label for="nome">Nome</label>
+        <ion-item lines="none" class="field">
+          <ion-icon name="person-outline" slot="start" aria-hidden="true"></ion-icon>
+          <ion-input
+            id="nome"
+            name="nome"
+            type="text"
+            autocomplete="name"
+            placeholder="Seu nome completo"
+            [(ngModel)]="nome"
+            required>
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <ion-item lines="none" class="field">
+          <ion-icon name="mail-outline" slot="start" aria-hidden="true"></ion-icon>
+          <ion-input
+            id="email"
+            name="email"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            placeholder="voce@email.com"
+            [(ngModel)]="email"
+            required
+            email>
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <div class="form-group">
+        <label>Nacionalidade</label>
+        <div class="field field--locked">
+          <img [src]="'assets/flags/' + nationalityFlagCode + '.svg'" alt="" class="field-flag" />
+          <span class="field-locked-value">{{ nacionalidade }}</span>
+          <ion-icon name="lock-closed-outline" class="field-lock-icon" aria-hidden="true"></ion-icon>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>CPF</label>
+        <div class="field field--locked">
+          <ion-icon name="card-outline" class="field-icon-start" aria-hidden="true"></ion-icon>
+          <span class="field-locked-value">{{ cpf || '123.456.789-00' }}</span>
+          <ion-icon name="lock-closed-outline" class="field-lock-icon" aria-hidden="true"></ion-icon>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="telefone">Telefone</label>
+        <div class="phone-row">
+          <div class="select-field dial-select">
+            <img [src]="'assets/flags/' + selectedDialFlagCode + '.svg'" alt="" class="select-flag" />
+            <select name="telefonePais" [(ngModel)]="telefonePais">
+              <option *ngFor="let country of countries" [value]="country.dial">{{ country.dial }}</option>
+            </select>
+            <ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon>
+          </div>
+          <ion-item lines="none" class="field phone-input">
+            <ion-input
+              id="telefone"
+              name="telefone"
+              inputmode="tel"
+              autocomplete="tel-national"
+              placeholder="(11) 91234-5678"
+              maxlength="15"
+              [value]="telefone"
+              (ionInput)="onPhoneInput($event)"
+              required>
+            </ion-input>
+          </ion-item>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="dataNascimento">Data de nascimento</label>
+        <ion-item lines="none" class="field">
+          <ion-icon name="calendar-outline" slot="start" aria-hidden="true"></ion-icon>
+          <ion-input
+            id="dataNascimento"
+            name="dataNascimento"
+            inputmode="numeric"
+            placeholder="dd/mm/aaaa"
+            maxlength="10"
+            [value]="dataNascimento"
+            (ionInput)="onDateInput($event)"
+            required>
+          </ion-input>
+        </ion-item>
+      </div>
+
+      <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+      <ion-button type="submit" expand="block" class="submit" [disabled]="submitting">
+        <ion-icon name="save-outline" slot="start" aria-hidden="true"></ion-icon>
+        Salvar alterações
+      </ion-button>
+    </form>
+  </main>
+</ion-content>

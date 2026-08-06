@@ -1,0 +1,38 @@
+<ion-content [fullscreen]="true" class="fale-conosco-page">
+  <main class="fale-conosco-shell">
+    <button type="button" class="back-button" (click)="goBack()">
+      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      Voltar
+    </button>
+
+    <p class="step-label">Suporte</p>
+    <h1 class="heading">Fale conosco</h1>
+    <p class="description">Tire dúvidas, envie sugestões ou entre em contato com nossa equipe.</p>
+
+    <div class="headset-badge" aria-hidden="true">
+      <ion-icon name="headset-outline"></ion-icon>
+    </div>
+
+    <h2 class="help-title">Estamos aqui para ajudar!</h2>
+    <p class="help-subtitle">Nossa equipe está pronta para te atender pelo WhatsApp.</p>
+
+    <a
+      class="whatsapp-button"
+      [href]="whatsappUrl"
+      target="_blank"
+      rel="noopener noreferrer">
+      <ion-icon name="logo-whatsapp" aria-hidden="true"></ion-icon>
+      Falar com a SPOT no WhatsApp
+    </a>
+
+    <div class="schedule-card">
+      <span class="schedule-icon" aria-hidden="true">
+        <ion-icon name="time-outline"></ion-icon>
+      </span>
+      <span class="schedule-text">
+        <span class="schedule-title">Horário de atendimento</span>
+        <span class="schedule-description">Todos os dias, das 8h às 20h.</span>
+      </span>
+    </div>
+  </main>
+</ion-content>

@@ -1,36 +1,123 @@
-.placeholder-page {
+.suporte-page {
   --background: var(--spot-bg);
 }
 
-.placeholder-shell {
+.suporte-shell {
   width: min(100%, 390px);
   min-height: 100%;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
+  padding:
+    max(40px, env(safe-area-inset-top))
+    20px
+    20px;
+}
+
+/* Cabeçalho --------------------------------------------------------- */
+
+.greeting {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.greeting-text {
+  border-left: 3px solid var(--spot-accent);
+  padding-left: 12px;
+}
+
+.greeting-title {
+  margin: 0;
+  color: var(--spot-ink);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.greeting-subtitle {
+  margin: 6px 0 0;
+  max-width: 30ch;
+  color: var(--spot-text-secondary);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.greeting-logo {
+  flex: 0 0 auto;
+  width: 84px;
+  height: auto;
+  object-fit: contain;
+  margin-top: 4px;
+}
+
+/* Opções de suporte --------------------------------------------------- */
+
+.support-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.support-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 18px 16px;
+  border: none;
+  border-radius: 18px;
+  background: var(--spot-pill-bg);
+  box-shadow: 0 4px 14px rgba(33, 43, 22, 0.05);
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.support-card:active {
+  background: var(--spot-border);
+}
+
+.support-icon {
+  flex: 0 0 auto;
+  display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  padding: 24px;
-  padding-bottom: max(24px, env(safe-area-inset-bottom));
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--spot-accent);
+  color: var(--spot-accent-ink);
+  font-size: 22px;
 }
 
-.placeholder-icon {
-  font-size: 44px;
-  color: var(--spot-accent);
-  margin-bottom: 16px;
+.support-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.placeholder-title {
-  margin: 0 0 8px;
+.support-title {
   color: var(--spot-ink);
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 800;
 }
 
-.placeholder-text {
-  margin: 0;
+.support-description {
   color: var(--spot-text-secondary);
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.support-chevron {
+  flex: 0 0 auto;
+  color: var(--spot-text-secondary);
+  font-size: 20px;
 }

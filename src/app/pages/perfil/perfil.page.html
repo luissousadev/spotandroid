@@ -1,12 +1,44 @@
-<ion-content [fullscreen]="true" class="placeholder-page">
-  <main class="placeholder-shell">
-    <ion-icon name="person-outline" class="placeholder-icon" aria-hidden="true"></ion-icon>
-    <h1 class="placeholder-title">Perfil</h1>
-    <p class="placeholder-text" *ngIf="user">Olá, {{ user.nome.split(' ')[0] }}. Mais opções chegam em breve por aqui.</p>
-    <p class="placeholder-text" *ngIf="!user">Em breve você poderá gerenciar sua conta por aqui.</p>
+<ion-content [fullscreen]="true" class="profile-page">
+  <main class="profile-shell">
+    <header class="profile-header">
+      <div class="profile-identity">
+        <div class="profile-avatar" aria-hidden="true">{{ initial }}</div>
+        <div class="profile-identity-text">
+          <p class="profile-label">Perfil</p>
+          <h1 class="profile-name">{{ displayName }}</h1>
+        </div>
+      </div>
+      <img src="assets/logospot-trim.png" alt="Spot" class="profile-logo" />
+    </header>
 
-    <ion-button *ngIf="user" expand="block" fill="outline" class="logout" (click)="logout()">
-      Sair
-    </ion-button>
+    <section class="menu-block">
+      <button type="button" class="menu-item" *ngFor="let item of accountItems" (click)="item.action()">
+        <ion-icon [name]="item.icon" class="menu-item-icon" aria-hidden="true"></ion-icon>
+        <span class="menu-item-label">{{ item.label }}</span>
+        <ion-icon name="chevron-forward-outline" class="menu-item-chevron" aria-hidden="true"></ion-icon>
+      </button>
+    </section>
+
+    <section class="menu-block">
+      <button type="button" class="menu-item" *ngFor="let item of legalItems" (click)="item.action()">
+        <ion-icon [name]="item.icon" class="menu-item-icon" aria-hidden="true"></ion-icon>
+        <span class="menu-item-label">{{ item.label }}</span>
+        <ion-icon name="chevron-forward-outline" class="menu-item-chevron" aria-hidden="true"></ion-icon>
+      </button>
+    </section>
+
+    <section class="menu-block menu-block--danger">
+      <button type="button" class="menu-item menu-item--danger" *ngFor="let item of dangerItems" (click)="item.action()">
+        <ion-icon [name]="item.icon" class="menu-item-icon" aria-hidden="true"></ion-icon>
+        <span class="menu-item-label">{{ item.label }}</span>
+      </button>
+    </section>
+
+    <footer class="profile-footer">
+      <p class="footer-version">Versão {{ appVersion }}</p>
+      <p class="footer-company">{{ companyName }}</p>
+      <p class="footer-cnpj">{{ companyCnpj }}</p>
+      <p class="footer-copyright">© {{ copyrightYear }} Spot. Todos os direitos reservados.</p>
+    </footer>
   </main>
 </ion-content>

@@ -127,8 +127,12 @@ label {
 }
 
 .select-flag {
-  font-size: 22px;
-  line-height: 1;
+  display: block;
+  width: 22px;
+  height: 15px;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(33, 43, 22, 0.1);
 }
 
 .select-field select {

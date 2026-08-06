@@ -49,7 +49,7 @@
       <div class="form-group">
         <label for="nacionalidade">Nacionalidade</label>
         <div class="select-field">
-          <span class="select-flag" aria-hidden="true">{{ selectedNationalityFlag }}</span>
+          <img [src]="'assets/flags/' + selectedNationalityFlagCode + '.svg'" alt="" class="select-flag" />
           <select id="nacionalidade" name="nacionalidade" [(ngModel)]="nacionalidade">
             <option *ngFor="let country of countries" [value]="country.name">{{ country.name }}</option>
           </select>
@@ -78,7 +78,7 @@
         <label for="telefone">Telefone</label>
         <div class="phone-row">
           <div class="select-field dial-select">
-            <span class="select-flag" aria-hidden="true">{{ selectedDialFlag }}</span>
+            <img [src]="'assets/flags/' + selectedDialFlagCode + '.svg'" alt="" class="select-flag" />
             <select name="telefonePais" [(ngModel)]="telefonePais">
               <option *ngFor="let country of countries" [value]="country.dial">{{ country.dial }}</option>
             </select>

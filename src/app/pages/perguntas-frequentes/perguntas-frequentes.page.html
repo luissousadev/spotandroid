@@ -1,0 +1,37 @@
+<ion-content [fullscreen]="true" class="faq-page">
+  <main class="faq-shell">
+    <button type="button" class="back-button" (click)="goBack()">
+      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      Voltar
+    </button>
+
+    <p class="step-label">Suporte</p>
+    <h1 class="heading">Perguntas frequentes</h1>
+    <p class="description">Encontre respostas rápidas para as dúvidas mais comuns sobre o app SPOT.</p>
+
+    <ion-accordion-group class="faq-list" [multiple]="true">
+      <ion-accordion *ngFor="let item of faqs; let i = index" [value]="i.toString()" class="faq-item">
+        <ion-item slot="header" lines="none" class="faq-question">
+          <ion-label>{{ item.question }}</ion-label>
+          <ion-icon
+            name="chevron-down-outline"
+            slot="end"
+            class="faq-chevron ion-accordion-toggle-icon"
+            aria-hidden="true">
+          </ion-icon>
+        </ion-item>
+
+        <div slot="content" class="faq-answer">
+          <p *ngFor="let paragraph of item.paragraphs" [innerHTML]="paragraph"></p>
+
+          <div class="faq-table" *ngIf="item.table">
+            <div class="faq-table-row" *ngFor="let row of item.table">
+              <span class="faq-table-label">{{ row.label }}</span>
+              <span class="faq-table-value" [class.faq-table-value--highlight]="row.highlight">{{ row.value }}</span>
+            </div>
+          </div>
+        </div>
+      </ion-accordion>
+    </ion-accordion-group>
+  </main>
+</ion-content>

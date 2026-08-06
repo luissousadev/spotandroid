@@ -1,0 +1,230 @@
+.dados-pessoais-page {
+  --background: var(--spot-bg);
+}
+
+.dados-pessoais-shell {
+  width: min(100%, 390px);
+  min-height: 100%;
+  margin: 0 auto;
+  padding:
+    max(20px, env(safe-area-inset-top))
+    20px
+    max(24px, env(safe-area-inset-bottom));
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  margin: 8px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--spot-ink);
+  font-size: 15px;
+  font-weight: 700;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.back-button ion-icon {
+  font-size: 20px;
+}
+
+.step-label {
+  margin: 22px 0 4px;
+  color: var(--spot-text-secondary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0 0 22px;
+  color: var(--spot-ink);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.dados-form {
+  width: 100%;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+label {
+  display: block;
+  margin: 0 0 8px;
+  color: var(--spot-ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Campo editável (ion-item) --------------------------------------------- */
+
+.field {
+  --background: var(--spot-field-bg);
+  --border-radius: 15px;
+  --min-height: 52px;
+  --padding-start: 16px;
+  --inner-padding-end: 7px;
+  border-radius: 15px;
+  box-shadow: 0 1px 3px rgba(33, 43, 22, 0.06);
+}
+
+.field ion-icon[slot='start'] {
+  margin-right: 10px;
+  color: var(--spot-muted);
+  font-size: 19px;
+}
+
+.field ion-input {
+  --color: var(--spot-ink);
+  --placeholder-color: var(--spot-muted);
+  --placeholder-opacity: 1;
+  font-size: 16px;
+}
+
+.field:focus-within {
+  box-shadow: 0 0 0 2px rgba(156, 205, 77, 0.25);
+}
+
+/* Campo travado (Nacionalidade / CPF) — não é ion-item, apenas exibição --- */
+
+.field.field--locked {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 52px;
+  padding: 0 14px 0 16px;
+  background: var(--spot-inset-bg);
+  box-shadow: none;
+  border: 1px solid var(--spot-border);
+  cursor: not-allowed;
+}
+
+.field-flag {
+  flex: 0 0 auto;
+  display: block;
+  width: 24px;
+  height: 17px;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(33, 43, 22, 0.1);
+}
+
+.field-icon-start {
+  flex: 0 0 auto;
+  color: var(--spot-muted);
+  font-size: 19px;
+}
+
+.field-locked-value {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--spot-muted);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.field-lock-icon {
+  flex: 0 0 auto;
+  color: var(--spot-muted);
+  font-size: 17px;
+}
+
+/* Select (código de telefone) -------------------------------------------- */
+
+.select-field {
+  position: relative;
+  height: 53px;
+  display: grid;
+  grid-template-columns: 32px 1fr 20px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 13px 0 16px;
+  border-radius: 15px;
+  background: var(--spot-field-bg);
+  box-shadow: 0 1px 3px rgba(33, 43, 22, 0.06);
+}
+
+.select-flag {
+  display: block;
+  width: 22px;
+  height: 15px;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(33, 43, 22, 0.1);
+}
+
+.select-field select {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  color: var(--spot-ink);
+  background: transparent;
+  appearance: none;
+  font: inherit;
+  font-size: 16px;
+}
+
+.select-field ion-icon {
+  color: var(--spot-muted);
+  font-size: 17px;
+  pointer-events: none;
+}
+
+.select-field:focus-within {
+  box-shadow: 0 0 0 2px rgba(156, 205, 77, 0.25);
+}
+
+/* Telefone: seletor de país + número lado a lado --------------------- */
+
+.phone-row {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 10px;
+}
+
+.dial-select {
+  grid-template-columns: 26px 1fr 16px;
+  padding: 0 8px 0 12px;
+}
+
+.phone-input {
+  --padding-start: 16px;
+}
+
+/* Mensagem de erro / botão de salvar -------------------------------------- */
+
+.error-message {
+  margin: 4px 0 16px;
+  color: #c0392b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.submit {
+  --background: var(--spot-accent);
+  --background-activated: var(--spot-accent-pressed);
+  --background-hover: var(--spot-accent);
+  --border-radius: 15px;
+  --box-shadow: none;
+  height: 52px;
+  margin: 8px 0 0;
+  color: var(--spot-accent-ink);
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: none;
+}
+
+.submit ion-icon {
+  font-size: 19px;
+  margin-right: 4px;
+}

@@ -25,6 +25,23 @@ const routes: Routes = [
           import('../pages/retirar-cadeira/retirar-cadeira.module').then((m) => m.RetirarCadeiraPageModule),
       },
       {
+        path: 'fale-conosco',
+        loadChildren: () =>
+          import('../pages/fale-conosco/fale-conosco.module').then((m) => m.FaleConoscoPageModule),
+      },
+      {
+        path: 'perguntas-frequentes',
+        loadChildren: () =>
+          import('../pages/perguntas-frequentes/perguntas-frequentes.module').then(
+            (m) => m.PerguntasFrequentesPageModule,
+          ),
+      },
+      {
+        path: 'dados-pessoais',
+        loadChildren: () =>
+          import('../pages/dados-pessoais/dados-pessoais.module').then((m) => m.DadosPessoaisPageModule),
+      },
+      {
         path: '',
         redirectTo: 'home',
         pathMatch: 'full',

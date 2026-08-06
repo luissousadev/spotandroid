@@ -1,0 +1,171 @@
+.faq-page {
+  --background: var(--spot-bg);
+}
+
+.faq-shell {
+  width: min(100%, 390px);
+  min-height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding:
+    max(20px, env(safe-area-inset-top))
+    20px
+    max(24px, env(safe-area-inset-bottom));
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 2px;
+  padding: 0;
+  margin: 8px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--spot-ink);
+  font-size: 15px;
+  font-weight: 700;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.back-button ion-icon {
+  font-size: 20px;
+}
+
+.step-label {
+  margin: 22px 0 4px;
+  color: var(--spot-text-secondary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0 0 8px;
+  color: var(--spot-ink);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.description {
+  margin: 0 0 22px;
+  max-width: 36ch;
+  color: var(--spot-text-secondary);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Lista de perguntas ------------------------------------------------------ */
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: transparent;
+}
+
+.faq-item {
+  display: block;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(33, 43, 22, 0.05);
+}
+
+.faq-question {
+  /* Fechada: tom esbranquiçado. Ao abrir, assume o verde-acinzentado do card. */
+  --background: var(--spot-field-bg);
+  --background-hover: var(--spot-field-bg);
+  --background-activated: var(--spot-field-bg);
+  --color: var(--spot-ink);
+  --padding-start: 16px;
+  --inner-padding-end: 12px;
+  --min-height: 60px;
+  transition: background-color 200ms ease;
+}
+
+.faq-item.accordion-expanded .faq-question {
+  --background: var(--spot-pill-bg);
+  --background-hover: var(--spot-pill-bg);
+  --background-activated: var(--spot-pill-bg);
+}
+
+.faq-question ion-label {
+  margin: 12px 0;
+  font-size: 14.5px;
+  font-weight: 800;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.faq-chevron {
+  flex: 0 0 auto;
+  color: var(--spot-text-secondary);
+  font-size: 20px;
+  transition: transform 200ms ease;
+}
+
+/* Conteúdo (light DOM projetado no slot="content") ------------------------- */
+
+.faq-answer {
+  padding: 8px 16px 20px;
+  background: var(--spot-field-bg);
+  color: var(--spot-ink);
+}
+
+.faq-answer p {
+  margin: 0 0 12px;
+  color: var(--spot-text-secondary);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.faq-answer p:last-child {
+  margin-bottom: 0;
+}
+
+.faq-answer ::ng-deep strong {
+  color: var(--spot-ink);
+  font-weight: 800;
+}
+
+/* Tabela de preços (pergunta "Como é calculado o valor da locação?") -------- */
+
+.faq-table {
+  display: flex;
+  flex-direction: column;
+  padding-top: 2px;
+}
+
+.faq-table-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(33, 43, 22, 0.08);
+}
+
+.faq-table-row:last-child {
+  border-bottom: none;
+}
+
+.faq-table-label {
+  color: var(--spot-text-secondary);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.faq-table-value {
+  color: var(--spot-ink);
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.faq-table-value--highlight {
+  color: var(--spot-accent-pressed);
+}

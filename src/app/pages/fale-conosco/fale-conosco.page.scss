@@ -1,0 +1,162 @@
+.fale-conosco-page {
+  --background: var(--spot-bg);
+}
+
+.fale-conosco-shell {
+  width: min(100%, 390px);
+  min-height: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding:
+    max(20px, env(safe-area-inset-top))
+    20px
+    max(24px, env(safe-area-inset-bottom));
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 2px;
+  padding: 0;
+  margin: 8px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--spot-ink);
+  font-size: 15px;
+  font-weight: 700;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.back-button ion-icon {
+  font-size: 20px;
+}
+
+.step-label {
+  margin: 22px 0 4px;
+  color: var(--spot-text-secondary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0 0 8px;
+  color: var(--spot-ink);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.description {
+  margin: 0;
+  max-width: 34ch;
+  color: var(--spot-text-secondary);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Bloco central --------------------------------------------------------- */
+
+.headset-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  margin: 40px auto 24px;
+  border-radius: 50%;
+  background: var(--spot-pill-bg);
+  color: var(--spot-ink);
+  font-size: 40px;
+}
+
+.help-title {
+  margin: 0 0 8px;
+  color: var(--spot-ink);
+  font-size: 20px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.help-subtitle {
+  margin: 0 0 28px;
+  color: var(--spot-text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Botão do WhatsApp -------------------------------------------------------- */
+
+.whatsapp-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 54px;
+  border-radius: 15px;
+  background: var(--spot-accent);
+  color: var(--spot-accent-ink);
+  font-size: 16px;
+  font-weight: 800;
+  text-decoration: none;
+  margin-bottom: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.whatsapp-button:active {
+  background: var(--spot-accent-pressed);
+}
+
+.whatsapp-button ion-icon {
+  font-size: 22px;
+}
+
+/* Horário de atendimento ---------------------------------------------------- */
+
+.schedule-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--spot-field-bg);
+  box-shadow: 0 1px 3px rgba(33, 43, 22, 0.06);
+}
+
+.schedule-icon {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--spot-pill-bg);
+  color: var(--spot-ink);
+  font-size: 18px;
+}
+
+.schedule-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.schedule-title {
+  color: var(--spot-ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.schedule-description {
+  color: var(--spot-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}

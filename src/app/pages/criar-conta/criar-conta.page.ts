@@ -49,12 +49,12 @@ export class CriarContaPage {
     private readonly auth: AuthService,
   ) {}
 
-  get selectedNationalityFlag(): string {
-    return this.countries.find((c) => c.name === this.nacionalidade)?.flag ?? '🏳️';
+  get selectedNationalityFlagCode(): string {
+    return this.countries.find((c) => c.name === this.nacionalidade)?.code ?? 'br';
   }
 
-  get selectedDialFlag(): string {
-    return this.countries.find((c) => c.dial === this.telefonePais)?.flag ?? '🏳️';
+  get selectedDialFlagCode(): string {
+    return this.countries.find((c) => c.dial === this.telefonePais)?.code ?? 'br';
   }
 
   get datePickerValue(): string | undefined {

@@ -16,6 +16,9 @@ export interface SpotUser {
 
 export type NewSpotUser = Omit<SpotUser, 'id' | 'criadoEm'>;
 
+/** Campos que o usuário pode editar em "Dados pessoais" (nacionalidade e CPF ficam travados). */
+export type EditableSpotUserFields = Pick<SpotUser, 'nome' | 'email' | 'telefonePais' | 'telefone' | 'dataNascimento'>;
+
 const USERS_KEY = 'spot_users';
 const SESSION_KEY = 'spot_session';
 
@@ -41,6 +44,12 @@ export class AuthService {
   emailExists(email: string): boolean {
     const normalized = email.trim().toLowerCase();
     return this.getUsers().some((u) => u.email.toLowerCase() === normalized);
+  }
+
+  /** Verifica se o e-mail já pertence a outra conta (usado ao editar o próprio e-mail). */
+  emailTakenByAnother(email: string, userId: string): boolean {
+    const normalized = email.trim().toLowerCase();
+    return this.getUsers().some((u) => u.id !== userId && u.email.toLowerCase() === normalized);
   }
 
   register(user: NewSpotUser): SpotUser {
@@ -92,6 +101,32 @@ export class AuthService {
   getCurrentUser(): SpotUser | null {
     const raw = localStorage.getItem(SESSION_KEY);
     return raw ? (JSON.parse(raw) as SpotUser) : null;
+  }
+
+  /** Remove a conta permanentemente e encerra a sessão atual. */
+  deleteAccount(userId: string): void {
+    const users = this.getUsers().filter((u) => u.id !== userId);
+    this.saveUsers(users);
+    this.logout();
+  }
+
+  /** Atualiza os dados pessoais editáveis do usuário (nacionalidade e CPF não passam por aqui). */
+  updateUser(userId: string, changes: EditableSpotUserFields): SpotUser | null {
+    const users = this.getUsers();
+    const index = users.findIndex((u) => u.id === userId);
+    if (index === -1) {
+      return null;
+    }
+
+    const updated: SpotUser = { ...users[index], ...changes, email: changes.email.trim().toLowerCase() };
+    users[index] = updated;
+    this.saveUsers(users);
+
+    if (this.getCurrentUser()?.id === userId) {
+      this.setSession(updated);
+    }
+
+    return updated;
   }
 
   private setSession(user: SpotUser): void {
