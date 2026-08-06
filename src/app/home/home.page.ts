@@ -72,11 +72,7 @@ export class HomePage implements OnInit, OnDestroy {
   }
 
   devolverCadeira(): void {
-    this.rental.endRental(this.currentValue);
-    this.stopTicking();
-    this.activeRental = null;
-    this.currentValue = 0;
-    this.elapsedLabel = '00:00:00';
+    this.router.navigateByUrl('/tabs/devolver-cadeira');
   }
 
   private refreshRentalState(): void {

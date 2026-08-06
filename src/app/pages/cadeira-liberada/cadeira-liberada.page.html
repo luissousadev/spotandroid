@@ -1,0 +1,56 @@
+<ion-content [fullscreen]="true" class="cadeira-liberada-page">
+  <main class="cadeira-liberada-shell">
+    <div class="success-badge" aria-hidden="true">
+      <span class="pulse-ring pulse-ring--1"></span>
+      <span class="pulse-ring pulse-ring--2"></span>
+      <span class="sparkle sparkle--1"></span>
+      <span class="sparkle sparkle--2"></span>
+      <span class="sparkle sparkle--3"></span>
+      <span class="success-circle">
+        <ion-icon name="checkmark-outline"></ion-icon>
+      </span>
+    </div>
+
+    <h1 class="success-title">Cadeira liberada!</h1>
+    <p class="success-subtitle">
+      Retire sua cadeira e aproveite o dia. Lembre-se de devolvê-la limpa e em boas condições.
+    </p>
+
+    <section class="info-card">
+      <div class="info-row">
+        <span class="info-label">Porta do armário</span>
+        <span class="info-value">{{ stationCode }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Início do uso</span>
+        <span class="info-value">{{ startTimeLabel }}</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Primeira hora</span>
+        <span class="info-value info-value--accent">Grátis</span>
+      </div>
+    </section>
+
+    <section class="help-card">
+      <span class="help-icon" aria-hidden="true">
+        <ion-icon name="help-outline"></ion-icon>
+      </span>
+      <span class="help-text">
+        <span class="help-title">Encontrou algum problema?</span>
+        <span class="help-description">Relate para que possamos ajudar.</span>
+        <button type="button" class="help-link" (click)="falarConosco()">
+          Fale conosco
+          <ion-icon name="arrow-forward-outline" class="help-link-icon" aria-hidden="true"></ion-icon>
+        </button>
+      </span>
+    </section>
+  </main>
+</ion-content>
+
+<ion-footer class="cadeira-liberada-footer ion-no-border">
+  <div class="footer-shell">
+    <ion-button type="button" expand="block" class="submit" (click)="confirmar()">
+      Confirmar
+    </ion-button>
+  </div>
+</ion-footer>

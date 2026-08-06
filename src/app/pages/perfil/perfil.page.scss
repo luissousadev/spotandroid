@@ -18,7 +18,7 @@
 
 .profile-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 24px;
@@ -74,6 +74,7 @@
   width: 84px;
   height: auto;
   object-fit: contain;
+  margin-top: 4px;
 }
 
 /* Blocos de opções ------------------------------------------------------ */

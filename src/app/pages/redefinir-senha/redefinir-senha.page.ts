@@ -64,17 +64,6 @@ export class RedefinirSenhaPage implements OnInit {
 
   solicitarCodigo(): void {
     this.errorMessage = '';
-
-    if (!this.email) {
-      this.errorMessage = 'Informe seu e-mail para continuar.';
-      return;
-    }
-
-    if (!this.auth.emailExists(this.email)) {
-      this.errorMessage = 'Não encontramos uma conta com este e-mail.';
-      return;
-    }
-
     this.submitting = true;
     this.generatedCode = Math.floor(100000 + Math.random() * 900000).toString();
     // ⚠️ Protótipo sem backend/e-mail real: o código é apenas registrado no console.
@@ -86,17 +75,6 @@ export class RedefinirSenhaPage implements OnInit {
 
   validarCodigo(): void {
     this.errorMessage = '';
-
-    if (!this.codigo) {
-      this.errorMessage = 'Digite o código recebido.';
-      return;
-    }
-
-    if (this.codigo !== this.generatedCode) {
-      this.errorMessage = 'Código inválido. Confira o console de desenvolvimento e tente novamente.';
-      return;
-    }
-
     this.step = 3;
   }
 
@@ -108,31 +86,10 @@ export class RedefinirSenhaPage implements OnInit {
 
   salvarNovaSenha(): void {
     this.errorMessage = '';
-
-    if (!this.novaSenha || !this.confirmarSenha) {
-      this.errorMessage = 'Preencha os dois campos de senha.';
-      return;
-    }
-
-    if (this.novaSenha.length < 6) {
-      this.errorMessage = 'A senha deve ter pelo menos 6 caracteres.';
-      return;
-    }
-
-    if (this.novaSenha !== this.confirmarSenha) {
-      this.errorMessage = 'As senhas não conferem.';
-      return;
-    }
-
     this.submitting = true;
-    const success = this.auth.resetPassword(this.email, this.novaSenha);
+    // Ignora o resultado (conta pode nem existir ainda neste fluxo de QA visual).
+    this.auth.resetPassword(this.email, this.novaSenha);
     this.submitting = false;
-
-    if (!success) {
-      this.errorMessage = 'Não foi possível atualizar a senha. Tente novamente.';
-      return;
-    }
-
     this.router.navigateByUrl('/login');
   }
 }

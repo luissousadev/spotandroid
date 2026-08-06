@@ -27,10 +27,6 @@ export class LoginPage {
     this.location.back();
   }
 
-  goToCreateAccount(): void {
-    this.router.navigateByUrl('/criar-conta');
-  }
-
   forgotPassword(): void {
     this.errorMessage = '';
     this.router.navigate(['/redefinir-senha'], {

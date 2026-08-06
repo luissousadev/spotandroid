@@ -1,0 +1,58 @@
+<ion-content [fullscreen]="true" class="cadeira-devolvida-page">
+  <main class="cadeira-devolvida-shell">
+    <div class="success-badge" aria-hidden="true">
+      <span class="pulse-ring pulse-ring--1"></span>
+      <span class="pulse-ring pulse-ring--2"></span>
+      <span class="sparkle sparkle--1"></span>
+      <span class="sparkle sparkle--2"></span>
+      <span class="sparkle sparkle--3"></span>
+      <span class="success-circle">
+        <ion-icon name="checkmark-outline"></ion-icon>
+      </span>
+    </div>
+
+    <h1 class="success-title">Cadeira devolvida!</h1>
+    <p class="success-subtitle">Obrigado por cuidar bem da sua cadeira. Até a próxima!</p>
+
+    <section class="summary-card">
+      <div class="summary-row">
+        <span class="summary-label">Porta do armário</span>
+        <span class="summary-value">{{ stationCode }}</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">Início do uso</span>
+        <span class="summary-value">{{ startTimeLabel }}</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">Fim do uso</span>
+        <span class="summary-value">{{ endTimeLabel }}</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">Tempo total</span>
+        <span class="summary-value">{{ totalTimeLabel }}</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">Faixa aplicada</span>
+        <span class="summary-value">{{ tierLabel }}</span>
+      </div>
+
+      <div class="summary-total">
+        <span class="summary-total-label">Total</span>
+        <span class="summary-total-value">{{ totalLabel }}</span>
+      </div>
+    </section>
+
+    <p class="free-note" *ngIf="isFree">Primeira hora de uso — nenhuma cobrança feita.</p>
+  </main>
+</ion-content>
+
+<ion-footer class="cadeira-devolvida-footer ion-no-border">
+  <div class="footer-shell">
+    <ion-button type="button" expand="block" class="submit" (click)="concluir()">
+      Concluir
+    </ion-button>
+    <ion-button type="button" expand="block" fill="outline" class="secondary" (click)="verHistorico()">
+      Ver histórico de uso
+    </ion-button>
+  </div>
+</ion-footer>

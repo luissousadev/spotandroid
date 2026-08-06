@@ -1,0 +1,222 @@
+.instrucoes-page {
+  --background: var(--spot-bg);
+}
+
+.instrucoes-shell {
+  width: min(100%, 390px);
+  min-height: 100%;
+  margin: 0 auto;
+  padding:
+    max(20px, env(safe-area-inset-top))
+    20px
+    24px;
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  margin: 8px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--spot-ink);
+  font-size: 15px;
+  font-weight: 700;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.back-button ion-icon {
+  font-size: 20px;
+}
+
+.step-label {
+  margin: 22px 0 4px;
+  color: var(--spot-text-secondary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0 0 8px;
+  color: var(--spot-ink);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.description {
+  margin: 0 0 22px;
+  color: var(--spot-text-secondary);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* Porta do armário --------------------------------------------------------- */
+
+.door-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 16px;
+  border-radius: 16px;
+  background: var(--spot-dark-card);
+  box-shadow: 0 8px 20px rgba(19, 32, 7, 0.25);
+  margin-bottom: 16px;
+}
+
+.door-icon {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 22px;
+}
+
+.door-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.door-label {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.door-value {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+/* O que fazer agora ---------------------------------------------------------- */
+
+.steps-card {
+  padding: 16px;
+  border: 1.5px dashed var(--spot-gray);
+  border-radius: 14px;
+  margin-bottom: 16px;
+}
+
+.steps-title {
+  margin: 0 0 14px;
+  color: var(--spot-text-secondary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.steps-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--spot-text-secondary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.steps-number {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--spot-gray-light);
+  color: var(--spot-text-secondary);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Status: aguardando fechamento da porta ------------------------------------ */
+
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--spot-pill-bg);
+  color: var(--spot-ink);
+  font-size: 13.5px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.status-dot {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--spot-accent-pressed);
+  animation: instrucoesDevolucaoDotPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes instrucoesDevolucaoDotPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.75);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-dot {
+    animation: none;
+  }
+}
+
+/* Botão fixo no rodapé da tela ---------------------------------------------- */
+
+.instrucoes-footer {
+  --background: var(--spot-bg);
+  background: var(--spot-bg);
+}
+
+.footer-shell {
+  width: min(100%, 390px);
+  margin: 0 auto;
+  padding: 12px 20px max(16px, env(safe-area-inset-bottom));
+}
+
+.submit {
+  --background: var(--spot-accent);
+  --background-activated: var(--spot-accent-pressed);
+  --background-hover: var(--spot-accent);
+  --border-radius: 15px;
+  --box-shadow: none;
+  height: 52px;
+  margin: 0;
+  color: var(--spot-accent-ink);
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: none;
+}

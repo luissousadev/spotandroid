@@ -1,0 +1,267 @@
+.cadeira-liberada-page {
+  --background: var(--spot-bg);
+}
+
+.cadeira-liberada-shell {
+  width: min(100%, 390px);
+  min-height: 100%;
+  margin: 0 auto;
+  padding:
+    max(56px, env(safe-area-inset-top))
+    24px
+    24px;
+}
+
+/* Selo de sucesso (círculo + pulso) --------------------------------------- */
+
+.success-badge {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-circle {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: var(--spot-accent);
+  color: #ffffff;
+  font-size: 34px;
+  box-shadow: 0 10px 22px rgba(156, 205, 77, 0.35);
+}
+
+.pulse-ring {
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: var(--spot-accent);
+  opacity: 0.22;
+  animation: cadeiraPulse 2.6s ease-out infinite;
+}
+
+.pulse-ring--2 {
+  animation-delay: 1.3s;
+}
+
+.sparkle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--spot-accent);
+  opacity: 0.5;
+  animation: cadeiraSparkle 2.6s ease-in-out infinite;
+}
+
+.sparkle--1 {
+  width: 8px;
+  height: 8px;
+  top: 2px;
+  right: 8px;
+  animation-delay: 0.2s;
+}
+
+.sparkle--2 {
+  width: 6px;
+  height: 6px;
+  bottom: 12px;
+  left: 0;
+  animation-delay: 1s;
+}
+
+.sparkle--3 {
+  width: 5px;
+  height: 5px;
+  top: 20px;
+  left: 2px;
+  animation-delay: 1.8s;
+}
+
+@keyframes cadeiraPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.28;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes cadeiraSparkle {
+  0%,
+  100% {
+    transform: scale(0.75);
+    opacity: 0.2;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ring,
+  .sparkle {
+    animation: none;
+  }
+}
+
+/* Textos ------------------------------------------------------------------ */
+
+.success-title {
+  margin: 0 0 10px;
+  color: var(--spot-ink);
+  font-size: 24px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.success-subtitle {
+  margin: 0 auto 28px;
+  max-width: 32ch;
+  color: var(--spot-text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Caixa de informações ------------------------------------------------------ */
+
+.info-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 16px;
+  border-radius: 16px;
+  background: var(--spot-field-bg);
+  box-shadow: 0 4px 14px rgba(33, 43, 22, 0.05);
+  margin-bottom: 16px;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.info-label {
+  color: var(--spot-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.info-value {
+  color: var(--spot-ink);
+  font-size: 14px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.info-value--accent {
+  color: var(--spot-accent-pressed);
+}
+
+/* Caixa de ajuda ------------------------------------------------------------- */
+
+.help-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--spot-field-bg);
+  box-shadow: 0 4px 14px rgba(33, 43, 22, 0.05);
+}
+
+.help-icon {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--spot-pill-bg);
+  color: var(--spot-ink);
+  font-size: 18px;
+}
+
+.help-text {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.help-title {
+  color: var(--spot-ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.help-description {
+  color: var(--spot-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.help-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--spot-ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.help-link-icon {
+  font-size: 14px;
+  transform: rotate(-45deg);
+}
+
+/* Botão fixo no rodapé da tela ---------------------------------------------- */
+
+.cadeira-liberada-footer {
+  --background: var(--spot-bg);
+  background: var(--spot-bg);
+}
+
+.footer-shell {
+  width: min(100%, 390px);
+  margin: 0 auto;
+  padding: 12px 20px max(16px, env(safe-area-inset-bottom));
+}
+
+.submit {
+  --background: var(--spot-accent);
+  --background-activated: var(--spot-accent-pressed);
+  --background-hover: var(--spot-accent);
+  --border-radius: 15px;
+  --box-shadow: none;
+  height: 52px;
+  margin: 0;
+  color: var(--spot-accent-ink);
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: none;
+}

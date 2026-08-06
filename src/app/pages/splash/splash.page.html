@@ -1,0 +1,26 @@
+<ion-content [fullscreen]="true" class="splash-page">
+  <main class="splash-shell">
+    <header class="splash-topbar">
+      <div class="lang-select">
+        <img [src]="'assets/flags/' + selectedLanguage.flagCode + '.svg'" alt="" class="lang-flag" />
+        <select name="language" [(ngModel)]="language" aria-label="Idioma">
+          <option *ngFor="let lang of languages" [value]="lang.code">{{ lang.label }}</option>
+        </select>
+        <ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon>
+      </div>
+    </header>
+
+    <div class="splash-center">
+      <img src="assets/logospot-trim.png" alt="Spot" class="splash-logo" />
+    </div>
+
+    <footer class="splash-actions">
+      <ion-button expand="block" class="primary-action" (click)="entrar()">
+        Entrar
+      </ion-button>
+      <button type="button" class="create-account-link" (click)="criarConta()">
+        Criar conta
+      </button>
+    </footer>
+  </main>
+</ion-content>

@@ -1,0 +1,53 @@
+<ion-content [fullscreen]="true" class="instrucoes-page">
+  <main class="instrucoes-shell">
+    <button type="button" class="back-button" (click)="goBack()">
+      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      Voltar
+    </button>
+
+    <p class="step-label">Retirada</p>
+    <h1 class="heading">Retire sua cadeira</h1>
+    <p class="description">A porta do armário foi liberada.</p>
+
+    <section class="door-card">
+      <span class="door-icon" aria-hidden="true">
+        <ion-icon name="tablet-portrait-outline"></ion-icon>
+      </span>
+      <span class="door-info">
+        <span class="door-label">Porta do armário</span>
+        <span class="door-value">{{ stationCode }}</span>
+      </span>
+    </section>
+
+    <section class="steps-card">
+      <p class="steps-title">O que fazer agora</p>
+      <ol class="steps-list">
+        <li class="steps-item">
+          <span class="steps-number">1</span>
+          <span>Abra a porta do armário</span>
+        </li>
+        <li class="steps-item">
+          <span class="steps-number">2</span>
+          <span>Retire sua cadeira de praia</span>
+        </li>
+        <li class="steps-item">
+          <span class="steps-number">3</span>
+          <span>Feche a porta até travar</span>
+        </li>
+      </ol>
+    </section>
+
+    <div class="status-pill">
+      <span class="status-dot" aria-hidden="true"></span>
+      Feche a porta do armário para continuar
+    </div>
+  </main>
+</ion-content>
+
+<ion-footer class="instrucoes-footer ion-no-border">
+  <div class="footer-shell">
+    <ion-button type="button" expand="block" class="submit" (click)="continuar()">
+      Continuar
+    </ion-button>
+  </div>
+</ion-footer>

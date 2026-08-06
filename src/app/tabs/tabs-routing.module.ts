@@ -61,6 +61,35 @@ const routes: Routes = [
         loadChildren: () => import('../pages/pagamento/pagamento.module').then((m) => m.PagamentoPageModule),
       },
       {
+        path: 'instrucoes-retirada',
+        loadChildren: () =>
+          import('../pages/instrucoes-retirada/instrucoes-retirada.module').then(
+            (m) => m.InstrucoesRetiradaPageModule,
+          ),
+      },
+      {
+        path: 'cadeira-liberada',
+        loadChildren: () =>
+          import('../pages/cadeira-liberada/cadeira-liberada.module').then((m) => m.CadeiraLiberadaPageModule),
+      },
+      {
+        path: 'devolver-cadeira',
+        loadChildren: () =>
+          import('../pages/devolver-cadeira/devolver-cadeira.module').then((m) => m.DevolverCadeiraPageModule),
+      },
+      {
+        path: 'instrucoes-devolucao',
+        loadChildren: () =>
+          import('../pages/instrucoes-devolucao/instrucoes-devolucao.module').then(
+            (m) => m.InstrucoesDevolucaoPageModule,
+          ),
+      },
+      {
+        path: 'cadeira-devolvida',
+        loadChildren: () =>
+          import('../pages/cadeira-devolvida/cadeira-devolvida.module').then((m) => m.CadeiraDevolvidaPageModule),
+      },
+      {
         path: '',
         redirectTo: 'home',
         pathMatch: 'full',

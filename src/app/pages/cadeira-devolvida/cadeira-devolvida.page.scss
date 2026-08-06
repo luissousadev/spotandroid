@@ -1,0 +1,250 @@
+.cadeira-devolvida-page {
+  --background: var(--spot-bg);
+}
+
+.cadeira-devolvida-shell {
+  width: min(100%, 390px);
+  min-height: 100%;
+  margin: 0 auto;
+  padding:
+    max(56px, env(safe-area-inset-top))
+    24px
+    24px;
+}
+
+/* Selo de sucesso (círculo + pulso) --------------------------------------- */
+
+.success-badge {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-circle {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: var(--spot-accent);
+  color: #ffffff;
+  font-size: 34px;
+  box-shadow: 0 10px 22px rgba(156, 205, 77, 0.35);
+}
+
+.pulse-ring {
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: var(--spot-accent);
+  opacity: 0.22;
+  animation: cadeiraDevolvidaPulse 2.6s ease-out infinite;
+}
+
+.pulse-ring--2 {
+  animation-delay: 1.3s;
+}
+
+.sparkle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--spot-accent);
+  opacity: 0.5;
+  animation: cadeiraDevolvidaSparkle 2.6s ease-in-out infinite;
+}
+
+.sparkle--1 {
+  width: 8px;
+  height: 8px;
+  top: 2px;
+  right: 8px;
+  animation-delay: 0.2s;
+}
+
+.sparkle--2 {
+  width: 6px;
+  height: 6px;
+  bottom: 12px;
+  left: 0;
+  animation-delay: 1s;
+}
+
+.sparkle--3 {
+  width: 5px;
+  height: 5px;
+  top: 20px;
+  left: 2px;
+  animation-delay: 1.8s;
+}
+
+@keyframes cadeiraDevolvidaPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.28;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+@keyframes cadeiraDevolvidaSparkle {
+  0%,
+  100% {
+    transform: scale(0.75);
+    opacity: 0.2;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.75;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-ring,
+  .sparkle {
+    animation: none;
+  }
+}
+
+/* Textos ------------------------------------------------------------------ */
+
+.success-title {
+  margin: 0 0 10px;
+  color: var(--spot-ink);
+  font-size: 24px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.success-subtitle {
+  margin: 0 auto 26px;
+  max-width: 32ch;
+  color: var(--spot-text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Resumo do uso -------------------------------------------------------------- */
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  background: var(--spot-field-bg);
+  box-shadow: 0 4px 14px rgba(33, 43, 22, 0.05);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+
+.summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+}
+
+.summary-row:first-child {
+  padding-top: 16px;
+}
+
+.summary-label {
+  color: var(--spot-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.summary-value {
+  color: var(--spot-ink);
+  font-size: 14px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.summary-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  margin-top: 6px;
+  background: var(--spot-pill-bg);
+}
+
+.summary-total-label {
+  color: var(--spot-ink);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.summary-total-value {
+  color: var(--spot-accent-ink);
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.free-note {
+  margin: 0;
+  color: var(--spot-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  padding-top: 10px;
+}
+
+/* Botões fixos no rodapé da tela --------------------------------------------- */
+
+.cadeira-devolvida-footer {
+  --background: var(--spot-bg);
+  background: var(--spot-bg);
+}
+
+.footer-shell {
+  width: min(100%, 390px);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 20px max(16px, env(safe-area-inset-bottom));
+}
+
+.submit {
+  --background: var(--spot-accent);
+  --background-activated: var(--spot-accent-pressed);
+  --background-hover: var(--spot-accent);
+  --border-radius: 15px;
+  --box-shadow: none;
+  height: 52px;
+  margin: 0;
+  color: var(--spot-accent-ink);
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: none;
+}
+
+.secondary {
+  --background: var(--spot-field-bg);
+  --background-activated: var(--spot-field-bg);
+  --background-hover: var(--spot-field-bg);
+  --color: var(--spot-ink);
+  --border-color: var(--spot-border);
+  --border-width: 1px;
+  --border-radius: 15px;
+  --box-shadow: 0 1px 3px rgba(33, 43, 22, 0.06);
+  height: 52px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  text-transform: none;
+}
