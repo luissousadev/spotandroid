@@ -1,18 +1,14 @@
 import { Component } from '@angular/core';
 import { Location } from '@angular/common';
 
-interface FaqTableRow {
-  label: string;
-  value: string;
-  highlight?: boolean;
-}
+import { RENTAL_PRICING_TABLE, RentalPricingTier } from '../../shared/pricing';
 
 interface FaqItem {
   question: string;
   /** Parágrafos da resposta. Pode conter tags simples como <strong>. */
   paragraphs: string[];
   /** Tabela opcional exibida ao final da resposta (ex.: tabela de preços). */
-  table?: FaqTableRow[];
+  table?: RentalPricingTier[];
 }
 
 @Component({
@@ -46,13 +42,7 @@ export class PerguntasFrequentesPage {
     {
       question: 'Como é calculado o valor da locação?',
       paragraphs: ['Pelo tempo entre a retirada e a devolução:'],
-      table: [
-        { label: 'Até 1 hora', value: 'Grátis', highlight: true },
-        { label: 'Até 2 horas', value: 'R$ 6,00' },
-        { label: 'Até 3 horas', value: 'R$ 8,00' },
-        { label: 'Até 4 horas', value: 'R$ 10,00' },
-        { label: 'Acima de 4 horas', value: 'R$ 12,00' },
-      ],
+      table: RENTAL_PRICING_TABLE,
     },
     {
       question: 'Quando o pagamento é cobrado?',

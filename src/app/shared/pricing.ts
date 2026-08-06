@@ -5,6 +5,24 @@
 export const RENTAL_HOURLY_RATE = 4; // R$ por hora
 export const RENTAL_MAX_VALUE = 12; // R$ — teto cobrado no dia
 
+/** Caução (pré-autorização) reservada no cartão ao iniciar um aluguel. */
+export const RENTAL_DEPOSIT_VALUE = 200; // R$
+
+export interface RentalPricingTier {
+  label: string;
+  value: string;
+  highlight?: boolean;
+}
+
+/** Tabela de preços exibida ao usuário (Perguntas frequentes, tela de Pagamento etc.). */
+export const RENTAL_PRICING_TABLE: RentalPricingTier[] = [
+  { label: 'Até 1 hora', value: 'Grátis', highlight: true },
+  { label: 'Até 2 horas', value: 'R$ 6,00' },
+  { label: 'Até 3 horas', value: 'R$ 8,00' },
+  { label: 'Até 4 horas', value: 'R$ 10,00' },
+  { label: 'Acima de 4 horas', value: 'R$ 12,00' },
+];
+
 export function calculateRentalValue(elapsedMs: number): number {
   const hours = elapsedMs / 3_600_000;
   return Math.min(hours * RENTAL_HOURLY_RATE, RENTAL_MAX_VALUE);

@@ -42,6 +42,25 @@ const routes: Routes = [
           import('../pages/dados-pessoais/dados-pessoais.module').then((m) => m.DadosPessoaisPageModule),
       },
       {
+        path: 'alterar-senha',
+        loadChildren: () =>
+          import('../pages/alterar-senha/alterar-senha.module').then((m) => m.AlterarSenhaPageModule),
+      },
+      {
+        path: 'historico-de-uso',
+        loadChildren: () =>
+          import('../pages/historico-de-uso/historico-de-uso.module').then((m) => m.HistoricoDeUsoPageModule),
+      },
+      {
+        path: 'dados-pagamento',
+        loadChildren: () =>
+          import('../pages/dados-pagamento/dados-pagamento.module').then((m) => m.DadosPagamentoPageModule),
+      },
+      {
+        path: 'pagamento',
+        loadChildren: () => import('../pages/pagamento/pagamento.module').then((m) => m.PagamentoPageModule),
+      },
+      {
         path: '',
         redirectTo: 'home',
         pathMatch: 'full',

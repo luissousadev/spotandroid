@@ -1,0 +1,85 @@
+<ion-header class="pagamento-header ion-no-border">
+  <div class="header-shell">
+    <button type="button" class="back-button" (click)="goBack()">
+      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      Voltar
+    </button>
+
+    <p class="step-label">Retirada</p>
+    <h1 class="heading">Pagamento</h1>
+  </div>
+</ion-header>
+
+<ion-content class="pagamento-content">
+  <main class="pagamento-shell">
+    <section class="station-card">
+      <div class="station-row">
+        <span class="station-label">Estação</span>
+        <span class="station-value">{{ stationName }}</span>
+      </div>
+      <div class="station-row">
+        <span class="station-label">Porta do armário</span>
+        <span class="station-value">{{ stationCode }}</span>
+      </div>
+      <div class="station-row">
+        <span class="station-label">Início do uso</span>
+        <span class="station-value">{{ startTimeLabel }}</span>
+      </div>
+    </section>
+
+    <section class="pricing-card">
+      <p class="pricing-title">Você paga pelo tempo de uso</p>
+      <div class="pricing-row" *ngFor="let tier of pricingTable">
+        <span class="pricing-label">{{ tier.label }}</span>
+        <span class="pricing-value" [class.pricing-value--accent]="tier.highlight">{{ tier.value }}</span>
+      </div>
+    </section>
+
+    <p class="section-label">Forma de pagamento</p>
+
+    <div class="payment-card" *ngIf="paymentCard; else noCard">
+      <span class="payment-card-badge">{{ brandLabel(paymentCard.brand) }}</span>
+      <span class="payment-card-info">
+        <span class="payment-card-title">{{ paymentCard.brand }} •••• {{ paymentCard.last4 }}</span>
+        <span class="payment-card-expiry">Expira em {{ paymentCard.expiryMonth }}/{{ paymentCard.expiryYear }}</span>
+      </span>
+      <button type="button" class="payment-card-change" (click)="trocarCartao()">Trocar</button>
+    </div>
+
+    <ng-template #noCard>
+      <div class="payment-card payment-card--empty">
+        <span class="payment-card-info">
+          <span class="payment-card-title">Nenhum cartão cadastrado</span>
+          <span class="payment-card-expiry">Adicione um cartão para continuar</span>
+        </span>
+        <button type="button" class="payment-card-change" (click)="trocarCartao()">Adicionar</button>
+      </div>
+    </ng-template>
+
+    <div class="security-note">
+      <ion-icon name="shield-checkmark-outline" class="security-icon" aria-hidden="true"></ion-icon>
+      <p class="security-text">
+        A SPOT se reserva no direito de realizar uma
+        <strong>pré-autorização (caução) de {{ depositValueLabel }} (duzentos reais)</strong>
+        no seu cartão de crédito quando você iniciar um aluguel, como garantia pela utilização da cadeira.
+        O valor será integralmente liberado após confirmada a sua devolução.
+      </p>
+    </div>
+
+    <p class="processed-by">Pagamentos processados por <span class="processed-by-brand">stripe</span></p>
+  </main>
+</ion-content>
+
+<ion-footer class="pagamento-footer ion-no-border">
+  <div class="footer-shell">
+    <ion-button
+      type="button"
+      expand="block"
+      class="submit"
+      [disabled]="submitting || !paymentCard"
+      (click)="autorizar()">
+      <ion-icon name="lock-closed-outline" slot="start" aria-hidden="true"></ion-icon>
+      Autorizar e liberar cadeira
+    </ion-button>
+  </div>
+</ion-footer>

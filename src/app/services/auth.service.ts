@@ -16,6 +16,8 @@ export interface SpotUser {
 
 export type NewSpotUser = Omit<SpotUser, 'id' | 'criadoEm'>;
 
+export type ChangePasswordResult = 'ok' | 'invalid-current' | 'not-found';
+
 /** Campos que o usuário pode editar em "Dados pessoais" (nacionalidade e CPF ficam travados). */
 export type EditableSpotUserFields = Pick<SpotUser, 'nome' | 'email' | 'telefonePais' | 'telefone' | 'dataNascimento'>;
 
@@ -108,6 +110,29 @@ export class AuthService {
     const users = this.getUsers().filter((u) => u.id !== userId);
     this.saveUsers(users);
     this.logout();
+  }
+
+  /** Troca a senha do usuário autenticado, confirmando a senha atual antes de gravar a nova. */
+  changePassword(userId: string, currentPassword: string, newPassword: string): ChangePasswordResult {
+    const users = this.getUsers();
+    const index = users.findIndex((u) => u.id === userId);
+    if (index === -1) {
+      return 'not-found';
+    }
+
+    if (users[index].senha !== currentPassword) {
+      return 'invalid-current';
+    }
+
+    const updated: SpotUser = { ...users[index], senha: newPassword };
+    users[index] = updated;
+    this.saveUsers(users);
+
+    if (this.getCurrentUser()?.id === userId) {
+      this.setSession(updated);
+    }
+
+    return 'ok';
   }
 
   /** Atualiza os dados pessoais editáveis do usuário (nacionalidade e CPF não passam por aqui). */

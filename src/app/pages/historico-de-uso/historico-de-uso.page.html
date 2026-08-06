@@ -1,0 +1,48 @@
+<ion-content [fullscreen]="true" class="historico-page">
+  <main class="historico-shell">
+    <button type="button" class="back-button" (click)="goBack()">
+      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      Voltar
+    </button>
+
+    <p class="step-label">Perfil</p>
+    <h1 class="heading">Histórico de uso</h1>
+
+    <div class="history-list" *ngIf="history.length; else emptyState">
+      <article class="history-card" *ngFor="let item of history">
+        <div class="history-date-row">
+          <span class="history-date-icon" aria-hidden="true">
+            <ion-icon name="calendar-outline"></ion-icon>
+          </span>
+          <span class="history-date-text">
+            <span class="history-label">Data</span>
+            <span class="history-date-value">{{ item.dateLabel }}</span>
+          </span>
+        </div>
+
+        <div class="history-stats">
+          <div class="history-stat">
+            <span class="history-label">Hora início</span>
+            <span class="history-stat-value">{{ item.startLabel }}</span>
+          </div>
+          <div class="history-stat">
+            <span class="history-label">Hora fim</span>
+            <span class="history-stat-value">{{ item.endLabel }}</span>
+          </div>
+          <div class="history-stat">
+            <span class="history-label">Valor</span>
+            <span class="history-stat-value history-stat-value--accent">{{ item.valueLabel }}</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <ng-template #emptyState>
+      <div class="empty-state">
+        <ion-icon name="time-outline" class="empty-icon" aria-hidden="true"></ion-icon>
+        <p class="empty-title">Nenhum uso registrado ainda</p>
+        <p class="empty-text">Assim que você retirar e devolver uma cadeira, o histórico aparece por aqui.</p>
+      </div>
+    </ng-template>
+  </main>
+</ion-content>

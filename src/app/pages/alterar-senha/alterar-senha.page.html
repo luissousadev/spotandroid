@@ -1,0 +1,100 @@
+<ion-content [fullscreen]="true" class="change-password-page">
+  <main class="change-password-shell">
+    <button type="button" class="back-button" (click)="goBack()">
+      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      Voltar
+    </button>
+
+    <p class="step-label">Perfil</p>
+    <h1 class="heading">Alterar senha</h1>
+
+    <form class="change-password-form" #changePasswordForm="ngForm">
+      <div class="form-group">
+        <label for="senhaAtual">Senha atual</label>
+        <ion-item lines="none" class="field">
+          <ion-icon name="lock-closed-outline" slot="start" aria-hidden="true"></ion-icon>
+          <ion-input
+            id="senhaAtual"
+            name="senhaAtual"
+            [type]="showCurrentPassword ? 'text' : 'password'"
+            autocomplete="current-password"
+            placeholder="Digite sua senha atual"
+            [(ngModel)]="senhaAtual"
+            required>
+          </ion-input>
+          <ion-button
+            fill="clear"
+            type="button"
+            slot="end"
+            class="trailing-icon-button"
+            (click)="showCurrentPassword = !showCurrentPassword"
+            [attr.aria-label]="showCurrentPassword ? 'Ocultar senha' : 'Mostrar senha'">
+            <ion-icon [name]="showCurrentPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </div>
+
+      <div class="form-group">
+        <label for="novaSenha">Nova senha</label>
+        <ion-item lines="none" class="field">
+          <ion-icon name="lock-closed-outline" slot="start" aria-hidden="true"></ion-icon>
+          <ion-input
+            id="novaSenha"
+            name="novaSenha"
+            [type]="showNewPassword ? 'text' : 'password'"
+            autocomplete="new-password"
+            placeholder="Digite sua nova senha"
+            [(ngModel)]="novaSenha"
+            minlength="6"
+            required>
+          </ion-input>
+          <ion-button
+            fill="clear"
+            type="button"
+            slot="end"
+            class="trailing-icon-button"
+            (click)="showNewPassword = !showNewPassword"
+            [attr.aria-label]="showNewPassword ? 'Ocultar senha' : 'Mostrar senha'">
+            <ion-icon [name]="showNewPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmarNovaSenha">Confirmar nova senha</label>
+        <ion-item lines="none" class="field">
+          <ion-icon name="lock-closed-outline" slot="start" aria-hidden="true"></ion-icon>
+          <ion-input
+            id="confirmarNovaSenha"
+            name="confirmarNovaSenha"
+            [type]="showConfirmPassword ? 'text' : 'password'"
+            autocomplete="new-password"
+            placeholder="Digite novamente sua nova senha"
+            [(ngModel)]="confirmarNovaSenha"
+            required>
+          </ion-input>
+          <ion-button
+            fill="clear"
+            type="button"
+            slot="end"
+            class="trailing-icon-button"
+            (click)="showConfirmPassword = !showConfirmPassword"
+            [attr.aria-label]="showConfirmPassword ? 'Ocultar senha' : 'Mostrar senha'">
+            <ion-icon [name]="showConfirmPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+          </ion-button>
+        </ion-item>
+      </div>
+
+      <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+    </form>
+  </main>
+</ion-content>
+
+<ion-footer class="change-password-footer">
+  <div class="footer-shell">
+    <ion-button type="button" expand="block" class="submit" [disabled]="submitting" (click)="alterarSenha()">
+      <ion-icon name="lock-closed-outline" slot="start" aria-hidden="true"></ion-icon>
+      Alterar senha
+    </ion-button>
+  </div>
+</ion-footer>

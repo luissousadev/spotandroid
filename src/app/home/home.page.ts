@@ -4,16 +4,7 @@ import { Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 import { ActiveRental, RentalService } from '../services/rental.service';
 import { calculateRentalValue, formatCurrencyBRL, formatElapsed, RENTAL_MAX_VALUE } from '../shared/pricing';
-
-interface Station {
-  name: string;
-  neighborhood: string;
-  city: string;
-  address: string;
-  mapsUrl: string;
-  open: boolean;
-  code: string;
-}
+import { STATION, TOTAL_CHAIRS } from '../shared/station';
 
 @Component({
   selector: 'app-home',
@@ -25,18 +16,8 @@ export class HomePage implements OnInit, OnDestroy {
   /** Nome de exibição — este protótipo não exige login para ver a Home. */
   displayName = 'João';
 
-  readonly station: Station = {
-    name: 'Guarderia Surf Club',
-    neighborhood: 'Copacabana',
-    city: 'Rio de Janeiro',
-    address: 'Rua Francisco Otaviano, 42',
-    mapsUrl: 'https://www.google.com/maps/search/?api=1&query=' +
-      encodeURIComponent('Rua Francisco Otaviano, 42, Copacabana, Rio de Janeiro'),
-    open: true,
-    code: 'SPOT-A07',
-  };
-
-  readonly totalChairs = 10;
+  readonly station = STATION;
+  readonly totalChairs = TOTAL_CHAIRS;
 
   activeRental: ActiveRental | null = null;
   elapsedLabel = '00:00:00';
@@ -91,7 +72,7 @@ export class HomePage implements OnInit, OnDestroy {
   }
 
   devolverCadeira(): void {
-    this.rental.endRental();
+    this.rental.endRental(this.currentValue);
     this.stopTicking();
     this.activeRental = null;
     this.currentValue = 0;

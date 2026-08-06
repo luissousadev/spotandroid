@@ -1,0 +1,46 @@
+<ion-content [fullscreen]="true" class="dados-pagamento-page">
+  <main class="dados-pagamento-shell">
+    <button type="button" class="back-button" (click)="goBack()">
+      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      Voltar
+    </button>
+
+    <p class="step-label">Perfil</p>
+    <h1 class="heading">Dados de pagamento</h1>
+
+    <p class="section-label">Cartão salvo</p>
+
+    <div class="card-list" *ngIf="cards.length; else emptyState">
+      <div class="card-item" *ngFor="let card of cards">
+        <span class="card-brand-badge">{{ brandLabel(card.brand) }}</span>
+
+        <span class="card-info">
+          <span class="card-title">{{ card.brand }} •••• {{ card.last4 }}</span>
+          <span class="card-expiry">Expira em {{ card.expiryMonth }}/{{ card.expiryYear }}</span>
+        </span>
+
+        <span class="card-default-badge" *ngIf="card.isDefault">Padrão</span>
+      </div>
+    </div>
+
+    <ng-template #emptyState>
+      <p class="empty-text">Nenhum cartão cadastrado ainda.</p>
+    </ng-template>
+
+    <button type="button" class="add-card-button" (click)="adicionarCartao()">
+      <ion-icon name="add-outline" aria-hidden="true"></ion-icon>
+      Adicionar cartão
+    </button>
+
+    <div class="security-note">
+      <ion-icon name="shield-checkmark-outline" class="security-icon" aria-hidden="true"></ion-icon>
+      <p class="security-text">
+        <strong>Seus dados estão protegidos.</strong>
+        Os pagamentos da SPOT são processados pela Stripe, líder global em pagamentos on-line.
+        A SPOT não armazena os números do seu cartão.
+      </p>
+    </div>
+
+    <p class="processed-by">Pagamentos processados por <span class="processed-by-brand">stripe</span></p>
+  </main>
+</ion-content>

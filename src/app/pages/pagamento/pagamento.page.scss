@@ -1,0 +1,289 @@
+/* Cabeçalho fixo ---------------------------------------------------------- */
+
+.pagamento-header {
+  --background: var(--spot-bg);
+  background: var(--spot-bg);
+}
+
+.header-shell {
+  width: min(100%, 390px);
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 20px 14px;
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  margin: 0 0 22px;
+  border: 0;
+  background: transparent;
+  color: var(--spot-ink);
+  font-size: 15px;
+  font-weight: 700;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.back-button ion-icon {
+  font-size: 20px;
+}
+
+.step-label {
+  margin: 0 0 4px;
+  color: var(--spot-text-secondary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0;
+  color: var(--spot-ink);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* Conteúdo rolável ---------------------------------------------------------- */
+
+.pagamento-content {
+  --background: var(--spot-bg);
+}
+
+.pagamento-shell {
+  width: min(100%, 390px);
+  margin: 0 auto;
+  padding: 4px 20px max(20px, env(safe-area-inset-bottom));
+}
+
+.section-label {
+  margin: 0 0 12px;
+  color: var(--spot-text-secondary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Estação ------------------------------------------------------------------ */
+
+.station-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 16px;
+  border-radius: 16px;
+  background: var(--spot-field-bg);
+  box-shadow: 0 4px 14px rgba(33, 43, 22, 0.05);
+  margin-bottom: 16px;
+}
+
+.station-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.station-label {
+  color: var(--spot-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.station-value {
+  color: var(--spot-ink);
+  font-size: 14px;
+  font-weight: 800;
+  text-align: right;
+}
+
+/* Tabela de preços ----------------------------------------------------------- */
+
+.pricing-card {
+  padding: 16px;
+  border: 1.5px dashed var(--spot-gray);
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.pricing-title {
+  margin: 0 0 12px;
+  color: var(--spot-muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pricing-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 0;
+}
+
+.pricing-label {
+  color: var(--spot-text-secondary);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.pricing-value {
+  color: var(--spot-ink);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.pricing-value--accent {
+  color: var(--spot-accent-pressed);
+}
+
+/* Forma de pagamento --------------------------------------------------------- */
+
+.payment-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1.5px solid var(--spot-accent);
+  background: var(--spot-field-bg);
+  margin-bottom: 16px;
+}
+
+.payment-card--empty {
+  border-color: var(--spot-border);
+}
+
+.payment-card-badge {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 30px;
+  border-radius: 6px;
+  background: var(--spot-dark-card);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+.payment-card-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.payment-card-title {
+  color: var(--spot-ink);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.payment-card-expiry {
+  color: var(--spot-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.payment-card-change {
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--spot-ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Aviso de segurança ---------------------------------------------------------- */
+
+.security-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--spot-pill-bg);
+  margin-bottom: 14px;
+}
+
+.security-icon {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--spot-dark-card);
+  font-size: 19px;
+}
+
+.security-text {
+  flex: 1 1 auto;
+  margin: 0;
+  color: var(--spot-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.security-text strong {
+  color: var(--spot-ink);
+  font-weight: 800;
+}
+
+/* Rodapé "processado por" ------------------------------------------------------ */
+
+.processed-by {
+  margin: 0 0 8px;
+  text-align: center;
+  color: var(--spot-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.processed-by-brand {
+  color: #635bff;
+  font-weight: 800;
+}
+
+/* Botão fixo no rodapé da tela --------------------------------------------- */
+
+.pagamento-footer {
+  --background: var(--spot-bg);
+  background: var(--spot-bg);
+}
+
+.footer-shell {
+  width: min(100%, 390px);
+  margin: 0 auto;
+  padding: 12px 20px max(16px, env(safe-area-inset-bottom));
+}
+
+.submit {
+  --background: var(--spot-accent);
+  --background-activated: var(--spot-accent-pressed);
+  --background-hover: var(--spot-accent);
+  --border-radius: 15px;
+  --box-shadow: none;
+  height: 52px;
+  margin: 0;
+  color: var(--spot-accent-ink);
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: none;
+}
+
+.submit ion-icon {
+  font-size: 19px;
+  margin-right: 4px;
+}

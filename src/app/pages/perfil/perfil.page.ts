@@ -33,17 +33,17 @@ export class PerfilPage implements OnInit {
     {
       icon: 'lock-closed-outline',
       label: 'Alterar senha',
-      action: () => this.comingSoon('Em breve você poderá alterar sua senha por aqui.'),
+      action: () => this.router.navigateByUrl('/tabs/alterar-senha'),
     },
     {
       icon: 'bar-chart-outline',
       label: 'Histórico de uso',
-      action: () => this.comingSoon('Em breve você poderá consultar seu histórico de uso por aqui.'),
+      action: () => this.router.navigateByUrl('/tabs/historico-de-uso'),
     },
     {
       icon: 'card-outline',
       label: 'Dados de pagamento',
-      action: () => this.comingSoon('Em breve você poderá gerenciar seus dados de pagamento por aqui.'),
+      action: () => this.router.navigateByUrl('/tabs/dados-pagamento'),
     },
   ];
 

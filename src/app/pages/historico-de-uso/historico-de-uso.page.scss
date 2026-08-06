@@ -1,0 +1,164 @@
+.historico-page {
+  --background: var(--spot-bg);
+}
+
+.historico-shell {
+  width: min(100%, 390px);
+  min-height: 100%;
+  margin: 0 auto;
+  padding:
+    max(20px, env(safe-area-inset-top))
+    20px
+    max(24px, env(safe-area-inset-bottom));
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  margin: 8px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--spot-ink);
+  font-size: 15px;
+  font-weight: 700;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.back-button ion-icon {
+  font-size: 20px;
+}
+
+.step-label {
+  margin: 22px 0 4px;
+  color: var(--spot-text-secondary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.heading {
+  margin: 0 0 22px;
+  color: var(--spot-ink);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* Lista de usos ------------------------------------------------------- */
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.history-card {
+  border-radius: 16px;
+  background: var(--spot-field-bg);
+  box-shadow: 0 4px 14px rgba(33, 43, 22, 0.05);
+  overflow: hidden;
+}
+
+.history-date-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.history-date-icon {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--spot-pill-bg);
+  color: var(--spot-ink);
+  font-size: 18px;
+}
+
+.history-date-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.history-label {
+  color: var(--spot-text-secondary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.history-date-value {
+  color: var(--spot-ink);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.history-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--spot-border);
+  padding: 0 16px;
+}
+
+.history-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 0;
+  text-align: center;
+}
+
+.history-stat:not(:first-child) {
+  border-left: 1px solid var(--spot-border);
+}
+
+.history-stat-value {
+  color: var(--spot-ink);
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.history-stat-value--accent {
+  color: var(--spot-accent-pressed);
+}
+
+/* Estado vazio ---------------------------------------------------------- */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 48px 24px 0;
+}
+
+.empty-icon {
+  font-size: 40px;
+  color: var(--spot-accent);
+  margin-bottom: 14px;
+}
+
+.empty-title {
+  margin: 0 0 6px;
+  color: var(--spot-ink);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.empty-text {
+  margin: 0;
+  max-width: 30ch;
+  color: var(--spot-text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+}

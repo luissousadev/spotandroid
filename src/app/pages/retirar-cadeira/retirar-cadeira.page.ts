@@ -2,7 +2,7 @@ import { Component, ElementRef, OnDestroy, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
 
-import { RentalService } from '../../services/rental.service';
+import { STATION } from '../../shared/station';
 
 /** API nativa de leitura de código de barras/QR, disponível em navegadores Chromium recentes. */
 interface DetectedBarcode {
@@ -25,7 +25,7 @@ export class RetirarCadeiraPage implements OnDestroy {
   @ViewChild('video') videoRef?: ElementRef<HTMLVideoElement>;
 
   /** Código esperado da porta — em produção viria da API da estação, não fixo no front. */
-  stationCode = 'SPOT-A07';
+  stationCode = STATION.code;
 
   codigo = '';
   errorMessage = '';
@@ -41,7 +41,6 @@ export class RetirarCadeiraPage implements OnDestroy {
     private readonly route: ActivatedRoute,
     private readonly router: Router,
     private readonly location: Location,
-    private readonly rental: RentalService,
   ) {
     const fromQuery = this.route.snapshot.queryParamMap.get('estacao');
     if (fromQuery) {
@@ -80,9 +79,8 @@ export class RetirarCadeiraPage implements OnDestroy {
     }
 
     this.submitting = true;
-    this.rental.startRental(this.stationCode);
+    this.router.navigate(['/tabs/pagamento'], { queryParams: { estacao: this.stationCode } });
     this.submitting = false;
-    this.router.navigateByUrl('/tabs/home');
   }
 
   private async startCamera(): Promise<void> {
