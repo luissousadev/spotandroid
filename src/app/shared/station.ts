@@ -17,9 +17,10 @@ export const STATION: Station = {
   neighborhood: 'Copacabana',
   city: 'Rio de Janeiro',
   address: 'Rua Francisco Otaviano, 42',
-  mapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=' +
-    encodeURIComponent('Rua Francisco Otaviano, 42, Copacabana, Rio de Janeiro'),
+  // Link canônico do pin exato da Guarderia Surf Club (CID do Google Maps),
+  // resolvido a partir de https://share.google/T5RfxSzwFXENDKABq — aponta
+  // sempre para o mesmo local, sem depender de geocodificação por texto.
+  mapsUrl: 'https://www.google.com/maps?cid=14507874538340959272',
   open: true,
   code: 'SPOT-A07',
 };
