@@ -26,8 +26,9 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.back-button ion-icon {
-  font-size: 20px;
+.back-button .icon-back {
+  display: block;
+  flex-shrink: 0;
 }
 
 .step-label {
@@ -76,10 +77,10 @@ label {
   box-shadow: 0 1px 3px rgba(33, 43, 22, 0.06);
 }
 
-.field ion-icon[slot='start'] {
+.field-icon[slot='start'] {
   margin-right: 10px;
+  flex-shrink: 0;
   color: var(--spot-muted);
-  font-size: 19px;
 }
 
 .field ion-input {
@@ -119,8 +120,8 @@ label {
 
 .field-icon-start {
   flex: 0 0 auto;
+  display: block;
   color: var(--spot-muted);
-  font-size: 19px;
 }
 
 .field-locked-value {
@@ -133,8 +134,8 @@ label {
 
 .field-lock-icon {
   flex: 0 0 auto;
+  display: block;
   color: var(--spot-muted);
-  font-size: 17px;
 }
 
 /* Select (código de telefone) -------------------------------------------- */
@@ -174,9 +175,9 @@ label {
   font-size: 16px;
 }
 
-.select-field ion-icon {
+.select-field svg {
+  display: block;
   color: var(--spot-muted);
-  font-size: 17px;
   pointer-events: none;
 }
 
@@ -224,7 +225,6 @@ label {
   text-transform: none;
 }
 
-.submit ion-icon {
-  font-size: 19px;
+.submit svg {
   margin-right: 4px;
 }

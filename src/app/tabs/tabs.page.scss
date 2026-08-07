@@ -4,7 +4,7 @@
   height: calc(58px + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
   box-shadow: 0 -1px 6px rgba(33, 43, 22, 0.06);
-  margin-bottom: 16px;
+  padding-bottom: 16px;
 }
 
 .tab-button {
@@ -12,8 +12,13 @@
   --color-selected: var(--spot-ink);
 }
 
-.tab-button ion-icon {
-  font-size: 22px;
+.tab-icon {
+  display: block;
+  color: var(--spot-text-secondary);
+}
+
+.tab-button--active .tab-icon {
+  color: var(--spot-ink);
 }
 
 .tab-button ion-label {

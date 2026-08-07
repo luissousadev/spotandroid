@@ -23,6 +23,8 @@ interface IonDatetimeChangeEvent extends CustomEvent {
 })
 export class CriarContaPage {
   readonly countries = COUNTRIES;
+  /** Termos e Política de Privacidade vivem no site institucional, não no app. */
+  readonly termosUrl = 'https://spotrio.com.br/termos.html';
 
   nome = '';
   email = '';

@@ -48,9 +48,10 @@
 
 .greeting-logo {
   flex: 0 0 auto;
-  width: 84px;
-  height: auto;
-  object-fit: contain;
+  height: 26px;
+  width: auto;
+  aspect-ratio: 1000 / 220;
+  object-fit: cover;
   margin-top: 4px;
 }
 
@@ -92,7 +93,6 @@
   border-radius: 50%;
   background: var(--spot-accent);
   color: var(--spot-accent-ink);
-  font-size: 22px;
 }
 
 .support-text {
@@ -118,6 +118,6 @@
 
 .support-chevron {
   flex: 0 0 auto;
+  display: block;
   color: var(--spot-text-secondary);
-  font-size: 20px;
 }

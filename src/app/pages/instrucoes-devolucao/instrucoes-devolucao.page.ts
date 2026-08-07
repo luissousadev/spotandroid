@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { Location } from '@angular/common';
 
 import { RentalService } from '../../services/rental.service';
 
@@ -16,7 +15,6 @@ export class InstrucoesDevolucaoPage implements OnInit {
   constructor(
     private readonly rental: RentalService,
     private readonly router: Router,
-    private readonly location: Location,
   ) {}
 
   ngOnInit(): void {
@@ -30,10 +28,6 @@ export class InstrucoesDevolucaoPage implements OnInit {
     }
 
     this.stationCode = lastUse.stationCode;
-  }
-
-  goBack(): void {
-    this.location.back();
   }
 
   continuar(): void {

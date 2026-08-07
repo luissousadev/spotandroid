@@ -29,8 +29,9 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.back-button ion-icon {
-  font-size: 20px;
+.back-button .icon-back {
+  display: block;
+  flex-shrink: 0;
 }
 
 .step-label {
@@ -71,7 +72,6 @@
   border-radius: 50%;
   background: var(--spot-pill-bg);
   color: var(--spot-ink);
-  font-size: 40px;
 }
 
 .help-title {
@@ -114,8 +114,8 @@
   background: var(--spot-accent-pressed);
 }
 
-.whatsapp-button ion-icon {
-  font-size: 22px;
+.whatsapp-button svg {
+  display: block;
 }
 
 /* Horário de atendimento ---------------------------------------------------- */
@@ -140,7 +140,6 @@
   border-radius: 50%;
   background: var(--spot-pill-bg);
   color: var(--spot-ink);
-  font-size: 18px;
 }
 
 .schedule-text {

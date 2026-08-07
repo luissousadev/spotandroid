@@ -27,8 +27,9 @@
   font-weight: 700;
 }
 
-.back-button ion-icon {
-  font-size: 20px;
+.back-button .icon-back {
+  display: block;
+  flex-shrink: 0;
 }
 
 /* Seção superior: logo centralizada nos dois eixos ------------------------- */
@@ -44,8 +45,8 @@
 .brand-logo {
   display: block;
   width: min(300px, 76%);
-  height: auto;
-  object-fit: contain;
+  aspect-ratio: 1000 / 220;
+  object-fit: cover;
 }
 
 /* Seção inferior: "Acesse sua conta." + formulário --------------------------- */
@@ -90,10 +91,10 @@ label {
   box-shadow: 0 1px 3px rgba(33, 43, 22, 0.06);
 }
 
-.field ion-icon[slot='start'] {
+.field-icon[slot='start'] {
   margin-right: 10px;
+  flex-shrink: 0;
   color: var(--spot-muted);
-  font-size: 19px;
 }
 
 .field ion-input {
@@ -116,8 +117,8 @@ label {
   margin: 0;
 }
 
-.password-toggle ion-icon {
-  font-size: 21px;
+.password-toggle svg {
+  display: block;
 }
 
 .error-message {

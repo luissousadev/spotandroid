@@ -26,8 +26,9 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.back-button ion-icon {
-  font-size: 20px;
+.back-button .icon-back {
+  display: block;
+  flex-shrink: 0;
 }
 
 .step-label {
@@ -79,7 +80,6 @@
   border-radius: 10px;
   background: var(--spot-pill-bg);
   color: var(--spot-ink);
-  font-size: 18px;
 }
 
 .history-date-text {
@@ -142,7 +142,7 @@
 }
 
 .empty-icon {
-  font-size: 40px;
+  display: block;
   color: var(--spot-accent);
   margin-bottom: 14px;
 }

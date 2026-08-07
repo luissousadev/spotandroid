@@ -26,8 +26,9 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.back-button ion-icon {
-  font-size: 20px;
+.back-button .icon-back {
+  display: block;
+  flex-shrink: 0;
 }
 
 .step-label {
@@ -155,8 +156,8 @@
   background: var(--spot-inset-bg);
 }
 
-.add-card-button ion-icon {
-  font-size: 19px;
+.add-card-button svg {
+  display: block;
 }
 
 /* Aviso de segurança ------------------------------------------------------ */
@@ -173,9 +174,9 @@
 
 .security-icon {
   flex: 0 0 auto;
+  display: block;
   margin-top: 2px;
   color: var(--spot-dark-card);
-  font-size: 19px;
 }
 
 .security-text {

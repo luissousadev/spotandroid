@@ -1,7 +1,7 @@
 <ion-content [fullscreen]="true" class="dados-pessoais-page">
   <main class="dados-pessoais-shell">
     <button type="button" class="back-button" (click)="goBack()">
-      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      <svg class="icon-back" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
       Voltar
     </button>
 
@@ -12,7 +12,7 @@
       <div class="form-group">
         <label for="nome">Nome</label>
         <ion-item lines="none" class="field">
-          <ion-icon name="person-outline" slot="start" aria-hidden="true"></ion-icon>
+          <svg class="field-icon" slot="start" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.9 3.1-6 7-6s7 2.1 7 6"/></svg>
           <ion-input
             id="nome"
             name="nome"
@@ -28,7 +28,7 @@
       <div class="form-group">
         <label for="email">E-mail</label>
         <ion-item lines="none" class="field">
-          <ion-icon name="mail-outline" slot="start" aria-hidden="true"></ion-icon>
+          <svg class="field-icon" slot="start" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           <ion-input
             id="email"
             name="email"
@@ -48,16 +48,16 @@
         <div class="field field--locked">
           <img [src]="'assets/flags/' + nationalityFlagCode + '.svg'" alt="" class="field-flag" />
           <span class="field-locked-value">{{ nacionalidade }}</span>
-          <ion-icon name="lock-closed-outline" class="field-lock-icon" aria-hidden="true"></ion-icon>
+          <svg class="field-lock-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
         </div>
       </div>
 
       <div class="form-group">
         <label>CPF</label>
         <div class="field field--locked">
-          <ion-icon name="card-outline" class="field-icon-start" aria-hidden="true"></ion-icon>
+          <svg class="field-icon-start" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.2"/><path d="M5.5 17c.6-1.8 2-2.6 3.5-2.6s2.9.8 3.5 2.6"/><path d="M15 9h4"/><path d="M15 13h4"/></svg>
           <span class="field-locked-value">{{ cpf || '123.456.789-00' }}</span>
-          <ion-icon name="lock-closed-outline" class="field-lock-icon" aria-hidden="true"></ion-icon>
+          <svg class="field-lock-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
         </div>
       </div>
 
@@ -69,7 +69,7 @@
             <select name="telefonePais" [(ngModel)]="telefonePais">
               <option *ngFor="let country of countries" [value]="country.dial">{{ country.dial }}</option>
             </select>
-            <ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </div>
           <ion-item lines="none" class="field phone-input">
             <ion-input
@@ -90,7 +90,7 @@
       <div class="form-group">
         <label for="dataNascimento">Data de nascimento</label>
         <ion-item lines="none" class="field">
-          <ion-icon name="calendar-outline" slot="start" aria-hidden="true"></ion-icon>
+          <svg class="field-icon" slot="start" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg>
           <ion-input
             id="dataNascimento"
             name="dataNascimento"
@@ -107,7 +107,7 @@
       <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
 
       <ion-button type="submit" expand="block" class="submit" [disabled]="submitting">
-        <ion-icon name="save-outline" slot="start" aria-hidden="true"></ion-icon>
+        <svg slot="start" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8l4 4v12a2 2 0 0 1-2 2z"/><path d="M9 3v5h6"/><path d="M9 14h6"/><path d="M9 17h6"/></svg>
         Salvar alterações
       </ion-button>
     </form>

@@ -26,8 +26,9 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.back-button ion-icon {
-  font-size: 20px;
+.back-button .icon-back {
+  display: block;
+  flex-shrink: 0;
 }
 
 .step-label {
@@ -74,10 +75,10 @@ label {
   box-shadow: 0 1px 3px rgba(33, 43, 22, 0.06);
 }
 
-.field ion-icon[slot='start'] {
+.field-icon[slot='start'] {
   margin-right: 10px;
+  flex-shrink: 0;
   color: var(--spot-muted);
-  font-size: 19px;
 }
 
 .field ion-input {
@@ -100,8 +101,8 @@ label {
   margin: 0;
 }
 
-.trailing-icon-button ion-icon {
-  font-size: 21px;
+.trailing-icon-button svg {
+  display: block;
 }
 
 .error-message {
@@ -139,7 +140,6 @@ label {
   text-transform: none;
 }
 
-.submit ion-icon {
-  font-size: 19px;
+.submit svg {
   margin-right: 4px;
 }

@@ -37,6 +37,30 @@
 @import "@ionic/angular/css/palettes/dark.system.css";
 
 /**
+ * Fonte da marca Spot — Epilogue, hospedada localmente (mesmos arquivos do
+ * site de referência), para não depender de conexão externa (Google Fonts)
+ * e não haver "flash" de fonte errada antes de carregar.
+ * Só os recortes latinos (cobrem PT/ES/EN); o navegador baixa o "latin-ext"
+ * apenas se a página precisar de caracteres fora desse conjunto.
+ */
+@font-face {
+  font-family: 'Epilogue';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('assets/fonts/epilogue-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Epilogue';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('assets/fonts/epilogue-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/**
  * Design tokens da marca Spot
  * Extraídos por amostragem de pixel dos mockups (login / criar conta).
  * -----------------------------------------------------
@@ -59,9 +83,15 @@
   --spot-accent-bright: #b4e660;
   --spot-viewfinder-bg: #131810;
 
-  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Epilogue', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Componentes do Ionic (ion-button, ion-input, ion-label, ion-item...) não
+     herdam o `font-family` acima — eles usam esta variável internamente.
+     Sem ela, todo texto dentro de componentes Ionic ficava na fonte padrão
+     do sistema, mesmo com a Epilogue definida em :root/body. */
+  --ion-font-family: 'Epilogue', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 body {
-  font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family: 'Epilogue', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }

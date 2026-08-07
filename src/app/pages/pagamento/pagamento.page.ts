@@ -69,7 +69,7 @@ export class PagamentoPage implements OnInit {
     this.submitting = true;
     this.rental.startRental(this.stationCode);
     this.submitting = false;
-    this.router.navigateByUrl('/tabs/instrucoes-retirada');
+    this.router.navigateByUrl('/instrucoes-retirada');
   }
 
   private async presentToast(message: string): Promise<void> {

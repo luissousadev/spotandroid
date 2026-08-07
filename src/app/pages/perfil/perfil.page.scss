@@ -71,9 +71,10 @@
 
 .profile-logo {
   flex: 0 0 auto;
-  width: 84px;
-  height: auto;
-  object-fit: contain;
+  height: 26px;
+  width: auto;
+  aspect-ratio: 1000 / 220;
+  object-fit: cover;
   margin-top: 4px;
 }
 
@@ -114,7 +115,7 @@
 
 .menu-item-icon {
   flex: 0 0 auto;
-  font-size: 20px;
+  display: flex;
   color: var(--spot-ink);
 }
 
@@ -128,7 +129,7 @@
 
 .menu-item-chevron {
   flex: 0 0 auto;
-  font-size: 18px;
+  display: block;
   color: var(--spot-text-secondary);
 }
 

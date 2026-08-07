@@ -48,9 +48,10 @@
 
 .greeting-logo {
   flex: 0 0 auto;
-  width: 84px;
-  height: auto;
-  object-fit: contain;
+  height: 26px;
+  width: auto;
+  aspect-ratio: 1000 / 220;
+  object-fit: cover;
   margin-top: 4px;
 }
 
@@ -116,16 +117,11 @@
 
 .station-avatar {
   flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: var(--spot-accent);
-  color: #fff;
-  font-size: 21px;
-  font-weight: 800;
+  object-fit: cover;
 }
 
 .station-name {
@@ -155,8 +151,8 @@
 
 .station-address-icon {
   flex: 0 0 auto;
+  display: block;
   color: var(--spot-text-secondary);
-  font-size: 24px;
 }
 
 .station-address-text {
@@ -177,14 +173,14 @@
 
 .station-address-value {
   color: var(--spot-ink);
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .station-address-link-icon {
   flex: 0 0 auto;
+  display: block;
   color: var(--spot-text-secondary);
-  font-size: 20px;
 }
 
 .station-chairs {
@@ -372,7 +368,6 @@
   text-transform: none;
 }
 
-.primary-action ion-icon {
-  font-size: 20px;
+.primary-action svg {
   margin-right: 4px;
 }

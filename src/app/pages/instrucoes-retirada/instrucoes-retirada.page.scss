@@ -12,24 +12,6 @@
     24px;
 }
 
-.back-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 0;
-  margin: 8px 0 0;
-  border: 0;
-  background: transparent;
-  color: var(--spot-ink);
-  font-size: 15px;
-  font-weight: 700;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.back-button ion-icon {
-  font-size: 20px;
-}
-
 .step-label {
   margin: 22px 0 4px;
   color: var(--spot-text-secondary);
@@ -204,7 +186,10 @@
 .footer-shell {
   width: min(100%, 390px);
   margin: 0 auto;
-  padding: 12px 20px max(16px, env(safe-area-inset-bottom));
+  /* Sem tab bar nesta tela (ver app-routing.module.ts) — compensa aqui o
+     espaço que ela ocupava (58px + 16px de margem), pra o botão "Continuar"
+     ficar na mesma posição visual das demais telas do fluxo. */
+  padding: 12px 20px calc(90px + env(safe-area-inset-bottom));
 }
 
 .submit {

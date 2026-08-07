@@ -1,12 +1,12 @@
 <ion-content [fullscreen]="true" class="reset-page">
   <main class="reset-shell">
     <button type="button" class="back-button" (click)="goBack()">
-      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      <svg class="icon-back" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
       Voltar
     </button>
 
     <header class="brand">
-      <img src="assets/logospot-trim.png" alt="Spot" class="brand-logo" />
+      <img src="assets/logo-spot.svg" alt="Spot" class="brand-logo" />
     </header>
 
     <p class="step-label">ETAPA {{ step }} DE 3</p>
@@ -18,7 +18,7 @@
       <div class="form-group">
         <label for="email">E-mail</label>
         <ion-item lines="none" class="field">
-          <ion-icon name="mail-outline" slot="start" aria-hidden="true"></ion-icon>
+          <svg class="field-icon" slot="start" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           <ion-input
             id="email"
             name="email"
@@ -94,7 +94,8 @@
             class="trailing-icon-button"
             (click)="showPassword = !showPassword"
             [attr.aria-label]="showPassword ? 'Ocultar senha' : 'Mostrar senha'">
-            <ion-icon [name]="showPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+            <svg *ngIf="!showPassword" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.2M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.2"/><circle cx="12" cy="12" r="3"/><path d="m3 21 18-18"/></svg>
+            <svg *ngIf="showPassword" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.2M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.2"/><circle cx="12" cy="12" r="3"/></svg>
           </ion-button>
         </ion-item>
       </div>
@@ -118,7 +119,8 @@
             class="trailing-icon-button"
             (click)="showConfirmPassword = !showConfirmPassword"
             [attr.aria-label]="showConfirmPassword ? 'Ocultar senha' : 'Mostrar senha'">
-            <ion-icon [name]="showConfirmPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+            <svg *ngIf="!showConfirmPassword" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.2M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.2"/><circle cx="12" cy="12" r="3"/><path d="m3 21 18-18"/></svg>
+            <svg *ngIf="showConfirmPassword" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.2M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.2"/><circle cx="12" cy="12" r="3"/></svg>
           </ion-button>
         </ion-item>
       </div>

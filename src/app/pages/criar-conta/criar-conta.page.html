@@ -1,12 +1,12 @@
 <ion-content [fullscreen]="true" class="signup-page">
   <main class="signup-shell">
     <button type="button" class="back-button" (click)="goBack()">
-      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      <svg class="icon-back" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
       Voltar
     </button>
 
     <header class="brand">
-      <img src="assets/logospot-trim.png" alt="Spot" class="brand-logo" />
+      <img src="assets/logo-spot.svg" alt="Spot" class="brand-logo" />
     </header>
 
     <h1 class="heading">Insira seus dados.</h1>
@@ -15,7 +15,7 @@
       <div class="form-group">
         <label for="nome">Nome</label>
         <ion-item lines="none" class="field">
-          <ion-icon name="person-outline" slot="start" aria-hidden="true"></ion-icon>
+          <svg class="field-icon" slot="start" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-3.9 3.1-6 7-6s7 2.1 7 6"/></svg>
           <ion-input
             id="nome"
             name="nome"
@@ -31,7 +31,7 @@
       <div class="form-group">
         <label for="email">E-mail</label>
         <ion-item lines="none" class="field">
-          <ion-icon name="mail-outline" slot="start" aria-hidden="true"></ion-icon>
+          <svg class="field-icon" slot="start" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
           <ion-input
             id="email"
             name="email"
@@ -53,14 +53,14 @@
           <select id="nacionalidade" name="nacionalidade" [(ngModel)]="nacionalidade">
             <option *ngFor="let country of countries" [value]="country.name">{{ country.name }}</option>
           </select>
-          <ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </div>
       </div>
 
       <div class="form-group">
         <label for="cpf">CPF</label>
         <ion-item lines="none" class="field">
-          <ion-icon name="card-outline" slot="start" aria-hidden="true"></ion-icon>
+          <svg class="field-icon" slot="start" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2.2"/><path d="M5.5 17c.6-1.8 2-2.6 3.5-2.6s2.9.8 3.5 2.6"/><path d="M15 9h4"/><path d="M15 13h4"/></svg>
           <ion-input
             id="cpf"
             name="cpf"
@@ -82,7 +82,7 @@
             <select name="telefonePais" [(ngModel)]="telefonePais">
               <option *ngFor="let country of countries" [value]="country.dial">{{ country.dial }}</option>
             </select>
-            <ion-icon name="chevron-down-outline" aria-hidden="true"></ion-icon>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </div>
           <ion-item lines="none" class="field phone-input">
             <ion-input
@@ -120,7 +120,7 @@
             id="dob-trigger"
             class="trailing-icon-button"
             aria-label="Selecionar data no calendário">
-            <ion-icon name="calendar-outline"></ion-icon>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 3v4"/><path d="M16 3v4"/></svg>
           </ion-button>
         </ion-item>
       </div>
@@ -156,7 +156,8 @@
             class="trailing-icon-button"
             (click)="showPassword = !showPassword"
             [attr.aria-label]="showPassword ? 'Ocultar senha' : 'Mostrar senha'">
-            <ion-icon [name]="showPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+            <svg *ngIf="!showPassword" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.2M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.2"/><circle cx="12" cy="12" r="3"/><path d="m3 21 18-18"/></svg>
+            <svg *ngIf="showPassword" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.2M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.2"/><circle cx="12" cy="12" r="3"/></svg>
           </ion-button>
         </ion-item>
       </div>
@@ -180,7 +181,8 @@
             class="trailing-icon-button"
             (click)="showConfirmPassword = !showConfirmPassword"
             [attr.aria-label]="showConfirmPassword ? 'Ocultar senha' : 'Mostrar senha'">
-            <ion-icon [name]="showConfirmPassword ? 'eye-outline' : 'eye-off-outline'"></ion-icon>
+            <svg *ngIf="!showConfirmPassword" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.2M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.2"/><circle cx="12" cy="12" r="3"/><path d="m3 21 18-18"/></svg>
+            <svg *ngIf="showConfirmPassword" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7c1.8 0 3.4.5 4.8 1.2M22 12s-3.5 7-10 7c-1.8 0-3.4-.5-4.8-1.2"/><circle cx="12" cy="12" r="3"/></svg>
           </ion-button>
         </ion-item>
       </div>
@@ -188,18 +190,20 @@
       <label class="checkbox-row">
         <input type="checkbox" class="checkbox-input" name="aceitaTermos" [(ngModel)]="aceitaTermos" />
         <span class="checkbox-box" aria-hidden="true">
-          <ion-icon name="checkmark-outline" *ngIf="aceitaTermos"></ion-icon>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" *ngIf="aceitaTermos"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
         </span>
         <span class="checkbox-label">
-          Aceito os <a href="#" (click)="$event.preventDefault()">Termos e Condições</a> e a
-          <a href="#" (click)="$event.preventDefault()">Política de Privacidade</a>.
+          Aceito os
+          <a [href]="termosUrl" target="_blank" rel="noopener noreferrer" (click)="$event.stopPropagation()">Termos e Condições</a>
+          e a
+          <a [href]="termosUrl" target="_blank" rel="noopener noreferrer" (click)="$event.stopPropagation()">Política de Privacidade</a>.
         </span>
       </label>
 
       <label class="checkbox-row">
         <input type="checkbox" class="checkbox-input" name="aceitaComunicacoes" [(ngModel)]="aceitaComunicacoes" />
         <span class="checkbox-box" aria-hidden="true">
-          <ion-icon name="checkmark-outline" *ngIf="aceitaComunicacoes"></ion-icon>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" *ngIf="aceitaComunicacoes"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
         </span>
         <span class="checkbox-label">Quero receber comunicações sobre novidades e promoções.</span>
       </label>

@@ -1,7 +1,7 @@
 <ion-content [fullscreen]="true" class="faq-page">
   <main class="faq-shell">
     <button type="button" class="back-button" (click)="goBack()">
-      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      <svg class="icon-back" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
       Voltar
     </button>
 
@@ -13,12 +13,14 @@
       <ion-accordion *ngFor="let item of faqs; let i = index" [value]="i.toString()" class="faq-item">
         <ion-item slot="header" lines="none" class="faq-question">
           <ion-label>{{ item.question }}</ion-label>
-          <ion-icon
-            name="chevron-down-outline"
+          <svg
             slot="end"
             class="faq-chevron ion-accordion-toggle-icon"
+            width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
             aria-hidden="true">
-          </ion-icon>
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
         </ion-item>
 
         <div slot="content" class="faq-answer">

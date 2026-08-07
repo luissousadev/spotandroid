@@ -1,7 +1,7 @@
 <ion-header class="pagamento-header ion-no-border">
   <div class="header-shell">
     <button type="button" class="back-button" (click)="goBack()">
-      <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
+      <svg class="icon-back" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
       Voltar
     </button>
 
@@ -57,7 +57,7 @@
     </ng-template>
 
     <div class="security-note">
-      <ion-icon name="shield-checkmark-outline" class="security-icon" aria-hidden="true"></ion-icon>
+      <svg class="security-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.5 7-10V6z"/><path d="m9.5 12 2 2 3.5-4"/></svg>
       <p class="security-text">
         A SPOT se reserva no direito de realizar uma
         <strong>pré-autorização (caução) de {{ depositValueLabel }} (duzentos reais)</strong>
@@ -78,7 +78,7 @@
       class="submit"
       [disabled]="submitting || !paymentCard"
       (click)="autorizar()">
-      <ion-icon name="lock-closed-outline" slot="start" aria-hidden="true"></ion-icon>
+      <svg slot="start" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
       Autorizar e liberar cadeira
     </ion-button>
   </div>

@@ -5,7 +5,7 @@
         <h1 class="greeting-title">Olá, {{ displayName }}!</h1>
         <p class="greeting-subtitle">Que tal uma praia hoje? Sua cadeira já está te esperando.</p>
       </div>
-      <img src="assets/logospot-trim.png" alt="Spot" class="greeting-logo" />
+      <img src="assets/logo-spot.svg" alt="Spot" class="greeting-logo" />
     </header>
 
     <div class="section-row">
@@ -18,7 +18,7 @@
 
     <section class="station-card">
       <div class="station-header">
-        <div class="station-avatar" aria-hidden="true">T</div>
+        <img src="assets/spot-mark.png" alt="" class="station-avatar" aria-hidden="true" />
         <div class="station-info">
           <p class="station-name">{{ station.name }}</p>
           <p class="station-location">{{ station.neighborhood }} · {{ station.city }}</p>
@@ -26,12 +26,18 @@
       </div>
 
       <a class="station-address" [href]="station.mapsUrl" target="_blank" rel="noopener noreferrer">
-        <ion-icon name="location-outline" class="station-address-icon" aria-hidden="true"></ion-icon>
+        <svg class="station-address-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
         <span class="station-address-text">
           <span class="station-address-label">ENDEREÇO</span>
           <span class="station-address-value">{{ station.address }}</span>
         </span>
-        <ion-icon name="open-outline" class="station-address-link-icon" aria-hidden="true"></ion-icon>
+        <svg class="station-address-link-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17 17 7"/>
+          <path d="M8 7h9v9"/>
+        </svg>
       </a>
 
       <div class="station-chairs">
@@ -66,12 +72,14 @@
       <div class="spacer" aria-hidden="true"></div>
 
       <ion-button expand="block" class="primary-action" (click)="retirarCadeira()">
-        <ion-icon name="qr-code-outline" slot="start" aria-hidden="true"></ion-icon>
+        <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M21 21v.01M17.5 17.5v.01"/></svg>
         Retirar cadeira
       </ion-button>
     </ng-container>
 
     <ng-template #rentalActiveTpl>
+      <div class="spacer" aria-hidden="true"></div>
+
       <section class="rental-card">
         <div class="rental-header">
           <span class="rental-status">
@@ -96,10 +104,8 @@
         </div>
       </section>
 
-      <div class="spacer" aria-hidden="true"></div>
-
       <ion-button expand="block" class="primary-action" (click)="devolverCadeira()">
-        <ion-icon name="qr-code-outline" slot="start" aria-hidden="true"></ion-icon>
+        <svg slot="start" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M21 21v.01M17.5 17.5v.01"/></svg>
         Devolver cadeira
       </ion-button>
     </ng-template>

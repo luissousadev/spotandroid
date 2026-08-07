@@ -88,7 +88,7 @@ export class DevolverCadeiraPage implements OnDestroy {
     const elapsedMs = Date.now() - new Date(active.startedAt).getTime();
     this.rental.endRental(calculateRentalValue(elapsedMs));
     this.submitting = false;
-    this.router.navigateByUrl('/tabs/instrucoes-devolucao');
+    this.router.navigateByUrl('/instrucoes-devolucao');
   }
 
   private async startCamera(): Promise<void> {
