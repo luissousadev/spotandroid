@@ -14,6 +14,7 @@ interface ProfileMenuItem {
 
 /** Termos e Política de Privacidade vivem no site institucional, não no app. */
 const TERMOS_URL = 'https://spotrio.com.br/termos.html';
+const PRIVACIDADE_URL = 'https://spotrio.com.br/privacidade.html';
 
 @Component({
   selector: 'app-perfil',
@@ -75,7 +76,7 @@ export class PerfilPage implements OnInit {
       {
         icon: icon(SPOT_ICONS.shield),
         label: 'Política de privacidade',
-        action: () => this.openTermos(),
+        action: () => this.openPrivacidade(),
       },
     ];
 
@@ -125,6 +126,10 @@ export class PerfilPage implements OnInit {
 
   private openTermos(): void {
     window.open(TERMOS_URL, '_blank', 'noopener,noreferrer');
+  }
+
+  private openPrivacidade(): void {
+    window.open(PRIVACIDADE_URL, '_blank', 'noopener,noreferrer');
   }
 
   private deleteAccount(): void {
