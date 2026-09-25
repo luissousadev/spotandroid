@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.spotandroid.app',
-  appName: 'Spot Android',
+  appName: 'SPOT',
   webDir: 'www',
   android: {
     allowMixedContent: false,

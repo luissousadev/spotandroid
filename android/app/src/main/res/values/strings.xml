@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
     <string name="app_name">Spot Android</string>
-    <string name="title_activity_main">Spot Android</string>
+    <string name="title_activity_main">SPOT</string>
     <string name="package_name">com.spotandroid.app</string>
     <string name="custom_url_scheme">com.spotandroid.app</string>
 </resources>

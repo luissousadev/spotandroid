@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 $secretFile = Join-Path $env:USERPROFILE '.spotandroid\play-upload-key.xml'
 $keystoreFile = Join-Path $env:USERPROFILE '.spotandroid\play-upload-key.jks'
-$javaHome = 'C:\Program Files\Android\Android Studio\jbr'
+$javaHome = 'C:\Users\Gabri\.jdks\jbr-21.0.11'
 
 if (-not (Test-Path -LiteralPath $secretFile)) {
     throw "Signing credentials not found at $secretFile"
