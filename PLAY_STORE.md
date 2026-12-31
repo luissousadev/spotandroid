@@ -22,7 +22,11 @@ Bundle de release.
 
 A chave de upload fica em `%USERPROFILE%\.spotandroid\play-upload-key.jks`. As
 credenciais ficam em `play-upload-key.xml`, criptografadas pelo DPAPI do Windows
-para o usuário atual. Nenhum desses arquivos fica no repositório.
+para o usuário atual. Nenhum desses arquivos deve ficar no repositório. O Git ignora a pasta
+android-signing-backup/ e os arquivos de assinatura. Se esses arquivos foram
+copiados anteriormente para o repositório, considere a chave comprometida e
+solicite uma nova redefinição da chave de upload no Google Play Console.
+Nunca grave a senha em texto puro dentro do projeto.
 
 Faça backup seguro dos dois arquivos. O XML só pode ser descriptografado pela
 mesma conta do Windows na mesma máquina; para recuperação independente da máquina,

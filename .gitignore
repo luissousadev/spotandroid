@@ -76,3 +76,13 @@ Thumbs.db
 key.properties
 android/keystore.properties
 android/app/google-services.json
+
+# Signing backup: keep all signing material outside the repository
+android-signing-backup/
+.spotandroid/
+*.p12
+*.pfx
+*.pem
+play-upload-key.xml
+LEIA-ME-chave-de-upload.txt
+upload_certificate.pem
